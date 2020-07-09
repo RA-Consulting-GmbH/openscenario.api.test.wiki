@@ -1,6 +1,6 @@
 A great  source of how to start using the API might be the test sources under `./java/src/test/java`. 
 
-A general introduction is given here:generally there are two major use cases for using the library.
+Generally there are two major use cases for using the library.
 * A standalone checker. A stand alone application that is called to validate an OpenSCENARIO file.
 * Including the API. Embedding the programming interface and the library to support read functionality to your own programs.
 
@@ -10,5 +10,6 @@ To use the library as a standalone program you would typically use the self-cont
 The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already set so you might start the checker by typing:
 
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar -v`
+
 
 
