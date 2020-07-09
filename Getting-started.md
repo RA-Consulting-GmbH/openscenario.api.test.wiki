@@ -5,7 +5,7 @@ A general introduction is given here:generally there are two major use cases for
 * Including the API. Embedding the programming interface and the library to support read functionality to your own programs.
 
 # Standalone Checker
-To use the library as a standalone program you would typically use the self-contained package `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar`. See the README.MD file in the project root for building instructions.
+To use the library as a standalone program you would typically use the self-contained package `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions.
 
 The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already set so you might start the checker by typing:
 
