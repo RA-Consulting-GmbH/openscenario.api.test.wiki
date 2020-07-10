@@ -14,10 +14,20 @@ The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already 
 `\****************************************`  
 `\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
 `\****************************************`  
-`OpenScenarioChecker [option]`
-`Options:`
-`[input] input file name`
-`-v      program version`
+`OpenScenarioChecker [option]`  
+`Options:`  
+`[input] input file name`  
+`-v      program version`  
+## Checking a file
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar` c:\temp\DoubleLaneChanger.xosc
+
+`\****************************************`  
+`\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
+`\****************************************`  
+`OpenScenarioChecker [option]`  
+`Options:`  
+`[input] input file name`  
+`-v      program version`  
 
 
 
