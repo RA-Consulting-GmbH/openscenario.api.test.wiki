@@ -11,13 +11,13 @@ The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already 
 
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar`
 
-\****************************************
-\* ASAM OpenSCENARIO 1.0 Checker (2020) *
-\****************************************
-OpenScenarioChecker [option]
-Options:
-[input] input file name
--v      program version
+`\****************************************`
+`\* ASAM OpenSCENARIO 1.0 Checker (2020) *`
+`\****************************************`
+`OpenScenarioChecker [option]`
+`Options:`
+`[input] input file name`
+`-v      program version`
 
 
 
