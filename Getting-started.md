@@ -9,7 +9,15 @@ To use the library as a standalone program you would typically use the self-cont
 
 The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already set so you might start the checker by typing:
 
-`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar -v`
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar`
+
+\****************************************
+\* ASAM OpenSCENARIO 1.0 Checker (2020) *
+\****************************************
+OpenScenarioChecker [option]
+Options:
+[input] input file name
+-v      program version
 
 
 
