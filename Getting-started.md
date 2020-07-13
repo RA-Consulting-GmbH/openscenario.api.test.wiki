@@ -44,5 +44,31 @@ A failing validation
 `\****************************************`  
 `Program version 1.0.0`
 
+#Embedding the library
+To use the OpenSCENARIO as an embedded library you would typicall use compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions.
+
+First declare a logger that picks up the errors and warnings during parsing:
+
+MessageLoggerDecorator messageLogger = new MessageLoggerDecorator(this.messageLogger);
+		
+`// Instantiating the factory
+IScenarioLoaderFactory loaderFactory =
+   new XmlScenarioLoaderFactory(getResourceFile("DoubleLaneChanger.xosc").getAbsolutePath());
+
+// Creating the loader. Reading from a file => FileResourceLocator
+IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator());
+		
+// Loading 
+IOpenScenario openScenario = (IOpenScenario)  loader.load(messageLogger).getAdapter(IOpenScenario.class);
+		
+// Check for errors
+if (!messageLogger.hasErrors())
+{
+	// Browse through the results
+	IFileHeader fileHeader = openScenario.getFileHeader();
+	System.out.println( "Major Revision :" + fileHeader.getRevMajor());
+	System.out.println( "Minor Revision :" + fileHeader.getRevMinor());
+}´
+
 
 
