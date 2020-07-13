@@ -51,24 +51,24 @@ First declare a logger that picks up the errors and warnings during parsing:
 
 MessageLoggerDecorator messageLogger = new MessageLoggerDecorator(this.messageLogger);
 		
-`// Instantiating the factory
-IScenarioLoaderFactory loaderFactory =
-   new XmlScenarioLoaderFactory(getResourceFile("DoubleLaneChanger.xosc").getAbsolutePath());
+`// Instantiating the factory`
+`IScenarioLoaderFactory loaderFactory =`
+   `new XmlScenarioLoaderFactory(getResourceFile("DoubleLaneChanger.xosc").getAbsolutePath());`
 
-// Creating the loader. Reading from a file => FileResourceLocator
-IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator());
+`// Creating the loader. Reading from a file => FileResourceLocator`
+`IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator());`
 		
-// Loading 
-IOpenScenario openScenario = (IOpenScenario)  loader.load(messageLogger).getAdapter(IOpenScenario.class);
+`// Loading `
+`IOpenScenario openScenario = (IOpenScenario)  loader.load(messageLogger).getAdapter(IOpenScenario.class);`
 		
-// Check for errors
-if (!messageLogger.hasErrors())
-{
-	// Browse through the results
-	IFileHeader fileHeader = openScenario.getFileHeader();
-	System.out.println( "Major Revision :" + fileHeader.getRevMajor());
-	System.out.println( "Minor Revision :" + fileHeader.getRevMinor());
-}´
+`// Check for errors`
+`if (!messageLogger.hasErrors())`
+`{`
+	`// Browse through the results`
+	`IFileHeader fileHeader = openScenario.getFileHeader();`
+	`System.out.println( "Major Revision :" + fileHeader.getRevMajor());`
+	`System.out.println( "Minor Revision :" + fileHeader.getRevMinor());`
+`}`
 
 
 
