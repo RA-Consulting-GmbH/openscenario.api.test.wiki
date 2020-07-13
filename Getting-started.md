@@ -54,6 +54,7 @@ SimpleMessageLogger messageLogger = new SimpleMessageLogger(ErrorLevel.INFO);
 // Instantiating the factory
 IScenarioLoaderFactory loaderFactory =
     new XmlScenarioLoaderFactory(getResourceFile("DoubleLaneChanger.xosc").getAbsolutePath());
+
 // Creating the loader with a file resource locator (we are reading directly from a file system)
 IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator());
   
