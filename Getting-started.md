@@ -46,7 +46,7 @@ A failing validation
 `Program version 1.0.0`
 
 # Embedding the library
-To use the OpenSCENARIO as an embedded library you would typicall use compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case you might want to mange the dependencied to third-party-libraries within your enclosing project. Please see `pom.xml` for third-party-dependencies.
+To use the OpenSCENARIO as an embedded library you would typicall use the compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case you might want to manage the dependencied to third-party-libraries within your enclosing project. Please see `pom.xml` for third-party-dependencies.
 <pre><code>
 // Creating a message Logger to pick up the messages
 SimpleMessageLogger messageLogger = new SimpleMessageLogger(ErrorLevel.INFO);
