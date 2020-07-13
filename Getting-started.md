@@ -62,10 +62,10 @@ To use the OpenSCENARIO as an embedded library you would typicall use compiled p
 `// Check for errors`  
 `if (!messageLogger.getMessagesFilteredByWorseOrEqualToErrorLevel(ErrorLevel.ERROR).isEmpty())`  
 `{`  
-  `    // Browse through the results`  
-  `    IFileHeader fileHeader = openScenario.getFileHeader();`  
-  `    System.out.println( "Major Revision :" + fileHeader.getRevMajor());`  
-  `    System.out.println( "Minor Revision :" + fileHeader.getRevMinor());`  
+|`    // Browse through the results`  
+|`    IFileHeader fileHeader = openScenario.getFileHeader();`  
+|`    System.out.println( "Major Revision :" + fileHeader.getRevMajor());`  
+|`    System.out.println( "Minor Revision :" + fileHeader.getRevMinor());`  
 `}`  
 
 
