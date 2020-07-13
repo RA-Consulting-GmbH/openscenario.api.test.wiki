@@ -7,7 +7,7 @@ Generally there are two major use cases for using the library.
 # Standalone Checker
 To use the library as a standalone program you would typically use the self-contained package `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions.
 
-The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already set so you might start the checker by typing:
+The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already set so you might start by typing:
 
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar`
 
@@ -25,7 +25,7 @@ The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already 
 `\****************************************`  
 `\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
 `\****************************************`  
-Validation succeeded with 0 errors and 0 warnings.
+`Validation succeeded with 0 errors and 0 warnings.`  
 
 A failing validation
 
