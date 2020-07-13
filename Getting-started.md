@@ -18,16 +18,30 @@ The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already 
 `Options:`  
 `[input] input file name`  
 `-v      program version`  
+
 ## Checking a file
-`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar` c:\temp\DoubleLaneChanger.xosc
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar c:\temp\DoubleLaneChanger.xosc`
 
 `\****************************************`  
 `\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
+`\****************************************`
+Validation succeeded with 0 errors and 0 warnings.
+
+### Example fo a failing validation
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar c:\temp\DoubleLaneChangerWithUnknownParameter.xosc`
 `\****************************************`  
-`OpenScenarioChecker [option]`  
-`Options:`  
-`[input] input file name`  
-`-v      program version`  
+`\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
+`\****************************************`
+`ERROR: Cannot resolve parameter 'UnknownParameter' (35,17)`
+`ERROR: Cannot convert 'wrongDouble' to a double. Number format error. (71,39)`
+`Validation succeeded with 2 errors and 0 warnings.
+
+## Showing the program version
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar -v`
+`\****************************************`  
+`\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
+`\****************************************`
+Program version 1.0.0
 
 
 
