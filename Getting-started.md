@@ -47,26 +47,25 @@ A failing validation
 # Embedding the library
 To use the OpenSCENARIO as an embedded library you would typicall use compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case you might want to mange the dependencied to third-party-libraries within your enclosing project. Please see `pom.xml` for third-party-dependencies.
 
-`//First declare a logger that picks up the errors and warnings etc. during parsing:`
-`protected MessageLogger messageLogger = new MessageLogger();`
-  		
+`// Creating a message Logger to pick up the messages`  
+	  `SimpleMessageLogger messageLogger = new SimpleMessageLogger(ErrorLevel.INFO);` 
+      
 `// Instantiating the factory`  
-`IScenarioLoaderFactory loaderFactory =`  
+`IScenarioLoaderFactory loaderFactory = `  
    `new XmlScenarioLoaderFactory(getResourceFile("DoubleLaneChanger.xosc").getAbsolutePath());`  
-  
-`// Creating the loader. Reading from a file => FileResourceLocator`  
+`// Creating the loader with a file resource locator (we are reading directly from a file system)`  
 `IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator());`  
   
-`// Loading `  
+`// Loading the scenario`  
 `IOpenScenario openScenario = (IOpenScenario)  loader.load(messageLogger).getAdapter(IOpenScenario.class);`  
   
 `// Check for errors`  
-`if (!messageLogger.hasErrors())`  
+`if (!messageLogger.getMessagesFilteredByWorseOrEqualToErrorLevel(ErrorLevel.ERROR).isEmpty())`  
 `{`  
-	`// Browse through the results`  
-	`IFileHeader fileHeader = openScenario.getFileHeader();`  
-	`System.out.println( "Major Revision :" + fileHeader.getRevMajor());`  
-	`System.out.println( "Minor Revision :" + fileHeader.getRevMinor());`  
+    `// Browse through the results`  
+    `IFileHeader fileHeader = openScenario.getFileHeader();`  
+    `System.out.println( "Major Revision :" + fileHeader.getRevMajor());`  
+    `System.out.println( "Minor Revision :" + fileHeader.getRevMinor());`  
 `}`  
 
 
