@@ -57,10 +57,10 @@ IScenarioLoaderFactory loaderFactory =
 // Creating the loader with a file resource locator (we are reading directly from a file system)
 IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator());
   
-// Loading the scenario`  ``
+// Loading the scenario
 IOpenScenario openScenario = (IOpenScenario)  loader.load(messageLogger).getAdapter(IOpenScenario.class);
   
-// Check for errors`  ``
+// Check for errors
 if (!messageLogger.getMessagesFilteredByWorseOrEqualToErrorLevel(ErrorLevel.ERROR).isEmpty())
 {
     // Browse through the results
