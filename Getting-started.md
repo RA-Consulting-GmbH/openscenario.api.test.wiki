@@ -51,7 +51,7 @@ To use the OpenSCENARIO as an embedded library you would typicall use the compil
 // Creating a message Logger to pick up the messages
 SimpleMessageLogger messageLogger = new SimpleMessageLogger(ErrorLevel.INFO);
       
-// Instantiating the factory
+<style>{color:green;}// Instantiating the factory</style>
 IScenarioLoaderFactory loaderFactory =
     new XmlScenarioLoaderFactory(getResourceFile("DoubleLaneChanger.xosc").getAbsolutePath());
 
@@ -69,6 +69,6 @@ if (!messageLogger.getMessagesFilteredByWorseOrEqualToErrorLevel(ErrorLevel.ERRO
     System.out.println( "Major Revision :" + fileHeader.getRevMajor());
     System.out.println( "Minor Revision :" + fileHeader.getRevMinor());
 }
-</code></pre>
+</code></pre>{color:red;}
 
 
