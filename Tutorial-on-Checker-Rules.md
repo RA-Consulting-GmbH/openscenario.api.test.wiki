@@ -49,7 +49,7 @@ public class VersionCheckerRule implements ICheckerRule<IFileHeader>
   ....
 }
 ```
-The class must provide the `applyRule` method. Pleas note that the generic paramter type of object is now realized with the type `IFileHeader`
+The class must provide the `applyRule` method. Please note that the generic paramter type of object is now realized with the type `IFileHeader`
 ```java
 @Override
 public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
