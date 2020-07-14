@@ -26,7 +26,8 @@ public interface ICheckerRule<T extends IOpenScenarioModelElement > {
 ```
 Our first example will show you, how to ensure that the major version is always 1 and the minor version is always 0. If this rule is violated, you might want to issue a warning.
 
-The fist step is to define a class that implements the ICheckerRule with the generic type IFileHeader. IFileHeader is exactly the structure where you can access the majorRev and the minorRev field.
+## Implementing the ICheckerRule interface 
+The first step is to define a class `VersionCheckerRule` that implements the `ICheckerRule` with the generic type `IFileHeader`. `IFileHeader` is exactly the structure where you can access the majorRev and the minorRev field.
 
 As we want to use for any combination of major revision and minor Revision, we hand over these parameters in the constructor and store them in the instance.
 ```java
@@ -35,7 +36,6 @@ public class VersionCheckerRule implements ICheckerRule<IFileHeader>
   private int majorRev;
   private int minorRev;
   
- 
   /**
    * @param majorRev The expected major revision
    * @param minorRev The expected minor revision
@@ -48,5 +48,92 @@ public class VersionCheckerRule implements ICheckerRule<IFileHeader>
   }
 ....
 ```
+The class must provide the `applyRule` method. Pleas note that the generic paramter type of object is now realized with the type `IFileHeader`
+```java
+@Override
+public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
+{
+...
+}
+```
+At this point, we are ready to implement our checks. First, lets get the major and the minor revision and store them in a variable:
+```java
+@Override
+public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
+{
+    Integer revMajor = object.getRevMajor();
+    Integer revMinor = object.getRevMinor();
+    ...
+}
+```
+Now compare them with the expected values:
+```java
+@Override
+public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
+{
+    Integer revMajor = object.getRevMajor();
+    Integer revMinor = object.getRevMinor();
 
+    if (revMajor == null  || revMinor == null || revMajor.intValue() != this.majorRev || revMinor.intValue() != this.minorRev)
+    {
+      ...
+      // Issue a warning here
+
+    }
+}
+```
+When we want to issue a warning, we have the great possibility to add locations. The user can than trace the warning to a line and to a column of a file. So let's get the location from the `object`. We do this by getting an ILocator adapter from the object. If an `ILocator` is supported, we would get an instance of ILocator.<sup>1</sup>
+
+```java
+public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
+{
+    Integer revMajor = object.getRevMajor();
+    Integer revMinor = object.getRevMinor();
+
+    if (revMajor == null  || revMinor == null || revMajor.intValue() != this.majorRev || revMinor.intValue() != this.minorRev)
+    {
+      ...
+      ILocator locator = (ILocator) object.getAdapter(ILocator.class);
+      Textmarker textmarker = null;
+      
+      if (locator != null)
+      {
+          textmarker = locator.getStartMarker();
+          
+      }
+      // Issue a warning here
+     }
+}
+```
+<sup>1</sup>Be aware, that generally, there might be objects that do not support the ILocator interface. E.g. if you load your sceanrio file from a binary file instead of an XML file, no text line and no column will be available.
+
+The only thing that we are still missing is the warning to issue. We do this by adding an instance of a `FileContentMessage` with a message, an error level and a textmarker.
+```java
+public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
+{
+    Integer revMajor = object.getRevMajor();
+    Integer revMinor = object.getRevMinor();
+
+    if (revMajor == null  || revMinor == null || revMajor.intValue() != this.majorRev || revMinor.intValue() != this.minorRev)
+    {
+      ...
+      ILocator locator = (ILocator) object.getAdapter(ILocator.class);
+      Textmarker textmarker = null;
+      
+      if (locator != null)
+      {
+          textmarker = locator.getStartMarker();
+          
+      }
+      // Issue a warning here
+      messageLogger.logMessage(new FileContentMessage("Major revision and minor revision are expected to be "+majorRev+" and "+minorRev ,                        
+                                                       ErrorLevel.WARNING, 
+                                                       textmarker
+                                                      ));
+     }
+}```
+
+That's it.
+
+## How to apply the rules during runtime
 
