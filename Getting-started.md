@@ -76,7 +76,7 @@ if (!messageLogger.getMessagesFilteredByWorseOrEqualToErrorLevel(ErrorLevel.ERRO
 ```
 
 ## Example: Checking a file and resolve the imports from catalogs
-When checking a file and resolve its imports from catalog, use the `XmlScenarioLoaderFactory` to create a loader. Then the catalog references are resolved and the errors and warnings from the catalog files are picked up in a separate logger.
+When checking a file and resolve its imports from catalog, use the `XmlScenarioImportLoaderFactory` to create a loader. Then the catalog references are resolved and the errors and warnings from the catalog files are picked up in a separate logger.
 
 ```java
 // Creating a message Logger to pick up the messages
