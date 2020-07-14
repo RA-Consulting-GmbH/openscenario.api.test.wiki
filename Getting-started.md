@@ -26,7 +26,7 @@ The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already 
 `\****************************************`  
 `\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
 `\****************************************`  
-`Checking c:\temp\DoubleLaneChanger.xosc` 
+`Checking c:\temp\DoubleLaneChanger.xosc`  
 `Validation succeeded with 0 errors and 0 warnings.`  
 
 A failing validation  
