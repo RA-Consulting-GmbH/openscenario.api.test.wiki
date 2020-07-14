@@ -134,7 +134,10 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
      }
 }
 ```
-That's it.
+That's it. Our checker is now ready to be used.
 
-## How to apply the rules during runtime
+## How to apply rules during runtime
+With our checker ready to be used we can apply the checker to a loaded `IOpenScenario` tree. Please see [Getting started](https://github.com/ahege/openscenario.api.test/wiki/Getting-started) on how a tree is loaded from a file.
+
+
 
