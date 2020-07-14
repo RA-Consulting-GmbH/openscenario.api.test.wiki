@@ -139,5 +139,24 @@ That's it. Our checker is now ready to be used.
 ## How to apply rules during runtime
 With our checker ready to be used we can apply the checker to a loaded `IOpenScenario` tree. Please see [Getting started](https://github.com/ahege/openscenario.api.test/wiki/Getting-started) on how a tree is loaded from a file.
 
+```java
+// the root of the tree is available in the IOpenScenario openScenario variable
+ScenarioCheckerImpl scenarioChecker = new ScenarioCheckerImpl();
+
+// The sceanrio checker provided a method for every model type (here IFileHeader) to add CheckerRule       
+scenarioChecker.addFileHeaderCheckerRule(new VersionCheckerRule(1, 0));
+
+// Create a message logger to pick up the messages
+SimpleMessageLogger simpleMessageLogger = new SimpleMessageLogger(ErrorLevel.INFO);
+
+// Now call the checkScenario method to check the tree
+scenarioChecker.checkScenario(simpleMessageLogger, openScenario);
+
+// Now check the picked up messages
+for (FileContentMessage message : simpleMessageLogger.getMessages())
+{
+  // do somethong with the messaged that are picked up during the check
+}
+```
 
 
