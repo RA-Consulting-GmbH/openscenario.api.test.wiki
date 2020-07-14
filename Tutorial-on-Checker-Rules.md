@@ -1,6 +1,6 @@
 This tutorial is about, how to implement your own checker rules and apply them to a loaded tree.
 # Checker Rules
-Checker rules are constraints that apply either from the standard or from your own requirements. When you want to ensure authoring rules and guidelines that apply only for your company or your partner, checker rules are a good choice to ensure the rules and quality guidelines. With a minimal effort, you will implement your own checker rule, add it to tree and start the validation. Then the message logger will pick up any violation to your given rule. This tutorial will show you how to write your own checker rules.
+Checker rules are constraints on model object instances that are either defined implicitly in the standard or on your own need. When you want to ensure authoring rules and guidelines that apply only for your company or your partner, checker rules are a good choice to ensure the rules and quality guidelines. With a minimal effort, you will implement your own checker rule, add it to tree and start the validation. Then the message logger will pick up any violation to your given rule. This tutorial will show you how to write your own checker rules.
 
 # Checker API
 The checker API consist mainly of an interface `ICheckerRule` that you can implement on your own purpose:
