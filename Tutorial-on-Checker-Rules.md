@@ -29,7 +29,7 @@ Our first example will show you, how to ensure that the major revision is always
 ## Implementing the ICheckerRule interface 
 The first step is to define a class `VersionCheckerRule` that implements the `ICheckerRule` with the generic type `IFileHeader`. `IFileHeader` is exactly the structure where you can access the majorRev and the minorRev field.
 
-As we want to use for any combination of major revision and minor revision, we hand over these parameters in the constructor and store them in the instance.
+As we want to use this class for any combination of expected major revisions and minor revisions, we hand over these parameters in the constructor and store them in the instance.
 ```java
 public class VersionCheckerRule implements ICheckerRule<IFileHeader>
 {
