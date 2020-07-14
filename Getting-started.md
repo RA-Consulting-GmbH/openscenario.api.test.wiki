@@ -98,10 +98,10 @@ IOpenScenario openScenario = (IOpenScenario)  loader.load(messageLogger).getAdap
 
 // Get the list of scenario objects
 List<IScenarioObject> scenarioObjects = openScenario.
-   getOpenScenarioCategory().
-      getScenarioDefinition().
-         getEntities().
-            getScenarioObjects();
+                                        getOpenScenarioCategory().
+                                        getScenarioDefinition().
+                                        getEntities().
+                                        getScenarioObjects();
 
 
 for (IScenarioObject scenarioObject: scenarioObjects)
@@ -129,8 +129,8 @@ for (IScenarioObject scenarioObject: scenarioObjects)
 			{
 			  System.out.println("Ego has "+ 
                                              (2+additionalAxles.size()) +
-                                             " axles (front, rear and "+
-                                             additionalAxles.size()+
+                                             " axles (front, rear and " +
+                                             additionalAxles.size() +
                                              " addtional axles"
                                             );
 			}
