@@ -75,7 +75,7 @@ if (!messageLogger.getMessagesFilteredByWorseOrEqualToErrorLevel(ErrorLevel.ERRO
 }
 ```
 
-## Example: Checking a single file
+## Example: Checking a file and resolve the imports from catalogs
 When checking a file with its imports, use the `XmlScenarioLoaderFactory` to create a loader.
 
 ```java
