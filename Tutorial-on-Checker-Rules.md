@@ -1,15 +1,15 @@
 This tutorial is about, how to implement your own checker rules and apply them to a loaded tree.
 # Checker Rules
-Checker rules are constraints on model object instances that are either defined implicitly in the standard or on your own need. When you want to ensure authoring rules and guidelines that apply only for your company or your partner, checker rules are a good choice to ensure the rules and quality guidelines. With a minimal effort, you will implement your own checker rule, add it to tree and start the validation. Then the message logger will pick up any violation to your given rule. This tutorial will show you how to write your own checker rules.
+Checker rules are constraints on model object instances that are either defined implicitly in the standard or on your own need. When you want to ensure authoring rules and guidelines that apply only for your company or your partner, the checker rules API is a good choice where to implement your own validation. With a minimal effort, you will implement your own checker rule, add it to a checker and start the validation of your loaded tree. A message  logger will pick up any violation to your given rule with the exact location in your original file. This tutorial will show you how to write your own checker rules.
 
-# Checker API
-The checker API consist mainly of an interface `ICheckerRule` that you can implement on your own purpose:
+# Checker Rule API
+The checker rule API consist mainly of an interface `ICheckerRule`. By implementing this interface you can write your own checker rules:
 
 ```java
 /**
  * This represents a rule that can be applied to any model object instance.
  * It implements the command pattern. The rule is added to the type and applyRule 
- * is executed when the object has been filled.
+ * is executed during runtime.
  * 
  * @author Andreas Hege - RA Consulting
  * @param <T> An object type that is validated
@@ -24,10 +24,10 @@ public interface ICheckerRule<T extends IOpenScenarioModelElement > {
    public void applyRule(IParserMessageLogger messageLogger, T object);
 }
 ```
-Our first example will show you, how to ensure that the major revision is always 1 and the minor revision is always 0. If this rule is violated, you might want to issue a warning.
+Our first example will show you, how to ensure that the major revision is always 1 and the minor revision is always 0. If this rule is violated, a warning is issued.
 
 ## Implementing the ICheckerRule interface 
-The first step is to define a class `VersionCheckerRule` that implements the `ICheckerRule` with the generic type `IFileHeader`. `IFileHeader` is exactly the structure where you can access the majorRev and the minorRev field.
+The first step is to define a class `VersionCheckerRule` that implements the `ICheckerRule` with the generic type `IFileHeader`. `IFileHeader` is the structure where you can access the majorRev and the minorRev property.
 
 As we want to use this class for any combination of expected major revisions and minor revisions, we hand over these parameters in the constructor and store them in the instance.
 ```java
@@ -49,7 +49,7 @@ public class VersionCheckerRule implements ICheckerRule<IFileHeader>
   ....
 }
 ```
-The class must provide the `applyRule` method. Please note that the generic paramter type of object is now realized with the type `IFileHeader`
+The class must implement the `applyRule` method. Please note that the generic parameter type of object is now realized with the type `IFileHeader`
 ```java
 @Override
 public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
@@ -57,7 +57,7 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
 ...
 }
 ```
-At this point, we are ready to implement our checks. First, let's get the major and the minor revision from the object o be violated and store them in local variables:
+At this point, we are ready to implement our checks. First, let's get the major revision and the minor revision from the `object `to be validated and store them in local variables:
 ```java
 @Override
 public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
@@ -75,7 +75,10 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
     Integer revMajor = object.getRevMajor();
     Integer revMinor = object.getRevMinor();
 
-    if (revMajor == null  || revMinor == null || revMajor.intValue() != this.majorRev || revMinor.intValue() != this.minorRev)
+    if (revMajor == null  || 
+        revMinor == null || 
+        revMajor.intValue() != this.majorRev || 
+        revMinor.intValue() != this.minorRev)
     {
       ...
       // Issue a warning here
@@ -83,7 +86,7 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
     }
 }
 ```
-When we want to issue a warning, we have the great possibility to add locations. The user can then trace the warning back to a line and to a column of the origonal file. So let's get the location from the `object`. We do this by requesting an `ILocator` adapter from the `object`. If an `ILocator` adapter is supported, we would get an instance of `ILocator`.<sup>1</sup>
+When we issue a warning, we have the great possibility to add locations. The user can then trace the warning back to a line and to a column of the original file. So let's get the location from the `object`. We do this by requesting an `ILocator` adapter from the `object`. If an `ILocator` adapter is supported, we would get an instance of `ILocator`.<sup>1</sup>
 
 ```java
 public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
@@ -106,9 +109,9 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
      }
 }
 ```
-<sup>1</sup>Be aware, that generally, there might be objects that do not support the `ILocator` adapter. E.g. if you load your sceanrio file from a binary file instead of an XML file, no text line information and no column information would be available.
+<sup>1</sup>Please note, there might be objects that do not support the `ILocator` adapter. E.g. when the sceanrio is loaded from a binary file instead of an XML file. In this case, no text line information and no column information would be available.
 
-The only thing that we are still missing is the warning to issue. We do this by adding an instance of a `FileContentMessage` with a message, an error level and a textmarker.
+The only thing that we are still missing is the warning to be issued. We are adding an instance of a `FileContentMessage` with a message, an error level and a textmarker.
 ```java
 public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
 {
@@ -137,7 +140,7 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
 That's it. Our checker is now ready to be used.
 
 ## How to apply rules during runtime
-With our checker ready to be used we can apply the checker to a loaded `IOpenScenario` tree. Please see [Getting started](https://github.com/ahege/openscenario.api.test/wiki/Getting-started) on how a tree is loaded from a file.
+With our checker ready to be used, we can apply the checker rule to a loaded `IOpenScenario` tree. Please see [Getting started](https://github.com/ahege/openscenario.api.test/wiki/Getting-started) on how a tree is loaded from a file.
 
 ```java
 // the root of the tree is available in the IOpenScenario openScenario variable
@@ -160,7 +163,7 @@ for (FileContentMessage message : simpleMessageLogger.getMessages())
 }
 ```
 
-You do not need to travers through the tree and search for instances. The scenario checker sequentially applies the rule to any instance of the designated type you realized in your your checker rule (here, `IFileHeader`). In our example it is obvious that only one instance of `IFileHeader` exisits in the tree. For other types like `IAct`, `IEvent` etc. many instances may available in the tree and any instance is checked.
+You do not need to travers through the tree and search for instances. The scenario checker sequentially applies the rule to any instance of the designated type you realized in your your checker rule (here, `IFileHeader`). In our example it is obvious that only one instance of `IFileHeader` exisits in the tree. For other types like `IAct`, `IEvent` etc. many instances may available in the tree and every instance is checked.
 
 ## Example: Ensure "Ego" is defined in the scenario.
 This example shows how to ensure that a scenario object with the name "Ego" is defined. Otherwise an error is issued. There is definitly a little bit more work to do, but it is straight forward. Obviously `IEntities` (with its instances of `IScenarioObject`) is the right type to check.
@@ -211,7 +214,7 @@ The rule is added by
 scenarioChecker.addEntitiesCheckerRule(new EgoCheckerRule());
 ```
 # Further Checker Rules
-As we've seen in the examples many useful checkings may apply to a OpenSCEANRIO model instance. Unfortunately, OpenSCENARIO defines relatively few constraints in the model or in the user guide (repectively there is no explicit checker rule concepts but a lot of implicit constraints in the user guide). Nevertheless, some checkings are essential and the checker rule API is the tool to ensure these rules.
+As we've seen in the examples, many useful checkings may apply to a OpenSCENARIO model instance. Unfortunately, OpenSCENARIO defines relatively few constraints in the model or in the user guide (repectively there is no explicit checker rule concept but a lot of implicit constraints in the user guide). Nevertheless, some checkings are essential and the checker rule API is the tool to ensure these rules.
 
 Some examples:
 - Ensure a naming convention for the object names (e.g. start with an upper case etc.)
