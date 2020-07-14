@@ -57,7 +57,7 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
 ...
 }
 ```
-At this point, we are ready to implement our checks. First, lets get the major and the minor revision and store them in a variable:
+At this point, we are ready to implement our checks. First, let's get the major and the minor revision from the object o be violated and store them in local variables:
 ```java
 @Override
 public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
