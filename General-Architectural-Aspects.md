@@ -65,7 +65,7 @@ The next line uses the flexible interface.
 ```java
 IOpenScenarioFlexElement flexElement=((IOpenScenarioFlexElement) openScenario).getChildElement(OscConstants.ELEMENT__FILE_HEADER);
 ```
-So, these two methods deliver the exact same object instance when applied to the same parent object. The main and important difference is that the second example could also return a net.asam.openscenario.v1_2.api.IFileHeader in the future, if OscConstants.ELEMENT__FILE_HEADER is still supported for version 1.2.
+So, these two methods deliver the exact same object instance when applied to the same parent object. The main and important difference is that the second example could also return a `net.asam.openscenario.v1_2.api.IFileHeader` in the future, if `OscConstants.ELEMENT__FILE_HEADER` is still supported for version 1.2.
 
 So these lines of code are still valid when the uml class `FileHeader` does not change from version 1.0 to version 1.2.
 ```java
