@@ -47,10 +47,10 @@ A failing validation
 `Program version 1.0.0`
 
 # Embedding the library
-To use the OpenSCENARIO as an embedded library you would typicall use the compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case you might want to manage the dependencied to third-party-libraries within your enclosing project. Please see `pom.xml` for third-party-dependencies.
+To use the OpenSCENARIO as an embedded library you would typically use the compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case you might want to manage the dependencied to third-party-libraries within your enclosing project. Please see `pom.xml` for third-party-dependencies.
 
 ## Example: Checking a single file
-When checking a single file with no catalog implication, use the `XmlScenarioLoaderFactory` to create a loader.
+When checking a single file with no catalog implications, use the `XmlScenarioLoaderFactory` to create a loader.
 ```java
 // Creating a message Logger to pick up the messages
 SimpleMessageLogger messageLogger = new SimpleMessageLogger(ErrorLevel.INFO);
@@ -76,7 +76,7 @@ if (!messageLogger.getMessagesFilteredByWorseOrEqualToErrorLevel(ErrorLevel.ERRO
 ```
 
 ## Example: Checking a file and resolve the imports from catalogs
-When checking a file with its imports, use the `XmlScenarioLoaderFactory` to create a loader.
+When checking a file and resolve its imports from catalog, use the `XmlScenarioLoaderFactory` to create a loader. Then the catalog references are resolved and the errors and warnings from the catalog files are picked up in a separate logger.
 
 ```java
 // Creating a message Logger to pick up the messages
@@ -97,7 +97,11 @@ IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator());
 IOpenScenario openScenario = (IOpenScenario)  loader.load(messageLogger).getAdapter(IOpenScenario.class);
 
 // Get the list of scenario objects
-List<IScenarioObject> scenarioObjects = openScenario.getOpenScenarioCategory().getScenarioDefinition().getEntities().getScenarioObjects();
+List<IScenarioObject> scenarioObjects = openScenario.
+   getOpenScenarioCategory().
+      getScenarioDefinition().
+         getEntities().
+            getScenarioObjects();
 
 
 for (IScenarioObject scenarioObject: scenarioObjects)
@@ -123,7 +127,12 @@ for (IScenarioObject scenarioObject: scenarioObjects)
 			  System.out.println("Ego has 2 axles (front, rear)");
 			}else
 			{
-			  System.out.println("Ego has "+ (2+additionalAxles.size()) +" axles (front, rear and "+ additionalAxles.size()+" addtional axles");
+			  System.out.println("Ego has "+ 
+                                             (2+additionalAxles.size()) +
+                                             " axles (front, rear and "+
+                                             additionalAxles.size()+
+                                             " addtional axles"
+                                            );
 			}
 		  }
 	  }
