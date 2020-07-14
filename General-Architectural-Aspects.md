@@ -1,8 +1,37 @@
 # Generative Approach
 The core principle of the OpenSCENARIO API is generating classes and interfaces from a released OpenSCENARIO model. So, in generally spoken, the API is tightly coupled to the model. Better: To a version of the OpenSCENARIO model.
 
-This paradigm makes the API highly consistent to the UML model. So, if you find a class in the UML model called `EntityAction` you will find a corresponding interface `IEntityAction` in the package `net.asam.openscenario.v1_0.api`. If this class has a property called `addEntityAction`, you can be sure that there is a corresponding getter in the interface which is called `getAddEntityAction`. Consistently, if this model property `addEntityAction` is of the model type `AddEntityAction` the getter will return a result of `IAddEntityAction`.
+This paradigm makes the API highly consistent to the UML model. So, if you find a class in the UML model called `LaneChangeTarget ` you will find a corresponding interface `ILaneChangeTarget` in the package `net.asam.openscenario.v1_0.api`. If this class has a property called `relativeTargetLane`, you can be sure that there is a corresponding getter in the interface which is called `getRelativeTargetLane`. Consistently, if this model property `relativeTargetLane` is of the model type `RelativeTargetLane` the getter will return a result of `IRelativeTargetLane`.
 
+As an example: `ILaneChangeTarget`
+```java
+/**
+ * This is a automatic generated file according to the OpenSCENARIO specification version 1.0
+ * <p>
+ * From OpenSCENARIO class model specification:
+ * Defines the target lane of the LaneChangeAction.
+ * 
+ * @author RA Consulting OpenSCENARIO generation facility
+*/
+public interface ILaneChangeTarget {
+
+	/**
+	 * From OpenSCENARIO class model specification:
+	 * Lane change direction relative to entity's lane.
+	 * 
+	 * @return value of model property relativeTargetLane
+	*/
+	public IRelativeTargetLane getRelativeTargetLane();
+
+	/**
+	 * From OpenSCENARIO class model specification:
+	 * Lane change target lane number.
+	 * 
+	 * @return value of model property absoluteTargetLane
+	*/
+	public IAbsoluteTargetLane getAbsoluteTargetLane();
+}
+```
 This is the same among classes, interfaces and enumerations. Not even that, also the descriptions in the classes, interfaces, enumerations and properties are consistent with the model annotations from UML. The documentation in the javadoc is fully in synch with the annotations in the UML model. So, the generative approach offers great consistency with no copy and paste but a single point of truth that has its roots in the UML model.
 
 This leads to great efficiency and a clean architecture where more than 95% of the source code are automatically generated. This elevates productivity with about 80.000 lines of code created for the java project and allows transfer to other platforms like C++ with a fair amount of initial work as well as keeping the platforms in synch over time.
@@ -25,4 +54,5 @@ As said `versioning `is a dimension in your software product line and you may ha
 # Drawback of separating versions
 The drawback is that with every version, you have to deal with a complete new set of artefacts. Once you have used `net.asam.openscenario.v1_0.api.IEntityAction` in your program and the semantics have not changed for version 2.0, you don't wanna integrate `net.asam.openscenario.v2_0.api.IEntityAction` in the same way. And it's even worse when you have a new set of 200+ interfaces. As we expect that there **are only a few semantic changes**, let's say in 10% of the classes, dealing with a complete set of new classes might be an effort that does not justify the amount of work.
 
-
+#Runtime Support vs Generic Interface - The best of both worlds
+As said, the API propagates a clean separation of versions which resuls in different set of artefacts (classes, enumerations, interfaces) for each version. On the other hand, the API respects the need on being flexible at runtime and clearly identifies the exta amount of work that might result from integrating the whole new set of version dependent artefacts. Therefore, every class additionall supports the interface IOpenScenarioFlexElement. This interface itself is independent from a version and can be used, where dealing with different version dependent sets is unhandy or not appropriate. It can be used with a version dependent set of keys, so whenever old properties and types are supported in future versions, they provide a minimum of integration. Especially, when only a few changes are made from version to version.
