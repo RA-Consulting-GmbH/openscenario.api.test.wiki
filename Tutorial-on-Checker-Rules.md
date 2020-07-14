@@ -217,7 +217,7 @@ Some examples:
 - Ensure a naming convention for the object names (e.g. start with an upper case etc.)
 - Ensure unique naming in a list of objects (e.g. unique names for scenario objects, so "ego" cannot be defined twice. Unique names of evens in a maneuver, etc.)
 - Other constraints that are not exlicitly defined in the standard but reduce ambiguity.
-## Range Checker Rules: Built-In Validation for Ranges
+# Range Checker Rules: Built-In Validation for Ranges
 Defining a primitive datatype like 'unsigned int' or 'double' does already represent an important constraint when a property of a class is defined. Many properties have further range constraints that are documented in the annotations of the properties e.g. the property `delay` in the model class `Condition` must be zero or greater than zero. The annotation says about the property `delay` that is of type `double': 'Time elapsed after the edge condition is verified, until the condition returns true to the scenario. Unit: s; Range: [0..inf[.'
 The OpenSCENARIO API defines all the range properties as built-in checker rules that can be applied by any user of the library.
 
