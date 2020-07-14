@@ -141,6 +141,7 @@ With our checker ready to be used we can apply the checker to a loaded `IOpenSce
 
 ```java
 // the root of the tree is available in the IOpenScenario openScenario variable
+// Instantiate a checker now
 ScenarioCheckerImpl scenarioChecker = new ScenarioCheckerImpl();
 
 // The sceanrio checker provided a method for every model type (here IFileHeader) to add CheckerRule       
