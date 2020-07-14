@@ -18,7 +18,7 @@ The checker rule API consist mainly of an interface `ICheckerRule`. By implement
  */
 public interface ICheckerRule<T extends IOpenScenarioModelElement > {
    /**
-   * 
+   * Applies validation to a specific type.
    * @param messageLogger logger to pick up the violations
    * @param object that will be subject of validation
    */
