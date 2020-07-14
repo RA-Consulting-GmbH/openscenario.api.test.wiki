@@ -210,5 +210,11 @@ The rule is added by
 ```java
 scenarioChecker.addEntitiesCheckerRule(new EgoCheckerRule());
 ```
+# Further Checker Rules
+As we've seen in the examples there many useful checkings may apply. Unfortunately, OpenSCENARIO does define relatively few constraints in the model (repectively there are no checker rules defined in the user guide). Nevertheless some checkings are essential and the checker rule api is the tool to ensure these rules.
 
+Some examples:
+- Ensure a naming convention for the object names (e.g. start with an upper case etc.)
+- Ensure unique naming in a list of objects (e.g. unique names for scenario objects, so "ego" cannot be defined twice. Unique names of evens in a maneuver, etc.)
+- Other constraints that are not exlicitly defined in the standard but reduce ambiguity.
 
