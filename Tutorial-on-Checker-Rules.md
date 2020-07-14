@@ -211,10 +211,20 @@ The rule is added by
 scenarioChecker.addEntitiesCheckerRule(new EgoCheckerRule());
 ```
 # Further Checker Rules
-As we've seen in the examples there many useful checkings may apply. Unfortunately, OpenSCENARIO does define relatively few constraints in the model (repectively there are no checker rules defined in the user guide). Nevertheless some checkings are essential and the checker rule api is the tool to ensure these rules.
+As we've seen in the examples many useful checkings may apply to a OpenSCEANRIO model instance. Unfortunately, OpenSCENARIO defines relatively few constraints in the model or in the user guide (repectively there is no explicit checker rule concepts but a lot of implicit constraints in the user guide). Nevertheless, some checkings are essential and the checker rule API is the tool to ensure these rules.
 
 Some examples:
 - Ensure a naming convention for the object names (e.g. start with an upper case etc.)
 - Ensure unique naming in a list of objects (e.g. unique names for scenario objects, so "ego" cannot be defined twice. Unique names of evens in a maneuver, etc.)
 - Other constraints that are not exlicitly defined in the standard but reduce ambiguity.
+## Range Checker Rules: Built-In Validation for Ranges
+Defining a primitive datatype like 'unsigned int' or 'double' does already represent an important constraint when a property of a class is defined. Many properties have further range constraints that are documented in the annotations of the properties e.g. the property `delay` in the model class `Condition` must be zero or greater than zero. The annotation says: 'Time elapsed after the edge condition is verified, until the condition returns true to the scenario. Unit: s; Range: [0..inf[.'
+The OpenSCENARIO API defines all the range properties as built-in checker rules that can be applied by any user of the library.
+
+Please see these corresponding classes if you are interested in the details:
+
+- net.asam.openscenario.v1_0.test.TestRangeChecker
+- net.asam.openscenario.v1_0.checker.range.RangeCheckerHelper;
+
+
 
