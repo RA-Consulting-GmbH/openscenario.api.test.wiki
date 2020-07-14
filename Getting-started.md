@@ -36,7 +36,7 @@ A failing validation
 `\****************************************`    
 `ERROR: Cannot resolve parameter 'UnknownParameter' (35,17)`  
 `ERROR: Cannot convert 'wrongDouble' to a double. Number format error. (71,39)`  
-`Validation succeeded with 2 errors and 0 warnings.`
+`Validation failed with 2 errors and 0 warnings.`
 
 ## Showing the program version
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar -v`
