@@ -52,7 +52,7 @@ As said `versioning `is a dimension in your software product line and you may ha
 # Drawback of separating versions
 The drawback is that with every version, you have to deal with a complete new set of artefacts. Once you have used `net.asam.openscenario.v1_0.api.IEntityAction` in your program and the semantics have not changed for version 2.0, you don't wanna integrate `net.asam.openscenario.v2_0.api.IEntityAction` in the same way. And it's even worse when you have a new set of 200+ interfaces. As we expect that there **are only a few semantic changes**, let's say in 10% of the classes, dealing with a complete set of new classes might be an effort that does not justify the amount of work.
 
-#Compile time support and generic interface - The best of both worlds
+# Compile time support and generic interface - The best of both worlds
 As said, the API propagates a clean separation of versions which results in different set of artefacts (classes, enumerations, interfaces) for each version. On the other hand, the API respects the need on being flexible at runtime and clearly identifies the exta amount of work that might result from integrating a whole new set of version dependent artefacts. Therefore, every class additionally supports the interface `IOpenScenarioFlexElement`. This interface itself is independent from a version and can be used, where dealing with different version dependent sets is unhandy or not appropriate. It can be used with a version dependent set of keys, so whenever old properties and types are still supported in future versions, they provide a minimum of integration. Especially, when only a few changes are made from version to version.
 This of course comes on the expense of compile time support and easily can lead to runtime errors.
 
@@ -65,8 +65,7 @@ The next line uses the flexible interface.
 ```java
 IOpenScenarioFlexElement flexElement=((IOpenScenarioFlexElement) openScenario).getChildElement(OscConstants.ELEMENT__FILE_HEADER);
 ```
-**So, these two methods deliver the exact same object instance when applied to the same parent object**.
-The main and important difference is that the second example could also return a net.asam.openscenario.v1_2.api.IFileHeader in the future, if OscConstants.ELEMENT__FILE_HEADER is stillsupported for version 1.2.
+So, these two methods deliver the exact same object instance when applied to the same parent object. The main and important difference is that the second example could also return a net.asam.openscenario.v1_2.api.IFileHeader in the future, if OscConstants.ELEMENT__FILE_HEADER is still supported for version 1.2.
 
 So these lines of code are still valid when the uml class `FileHeader` does not change from version 1.0 to version 1.2.
 ```java
