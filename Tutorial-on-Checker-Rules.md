@@ -24,12 +24,12 @@ public interface ICheckerRule<T extends IOpenScenarioModelElement > {
    public void applyRule(IParserMessageLogger messageLogger, T object);
 }
 ```
-Our first example will show you, how to ensure that the major version is always 1 and the minor version is always 0. If this rule is violated, you might want to issue a warning.
+Our first example will show you, how to ensure that the major revision is always 1 and the minor revision is always 0. If this rule is violated, you might want to issue a warning.
 
 ## Implementing the ICheckerRule interface 
 The first step is to define a class `VersionCheckerRule` that implements the `ICheckerRule` with the generic type `IFileHeader`. `IFileHeader` is exactly the structure where you can access the majorRev and the minorRev field.
 
-As we want to use for any combination of major revision and minor Revision, we hand over these parameters in the constructor and store them in the instance.
+As we want to use for any combination of major revision and minor revision, we hand over these parameters in the constructor and store them in the instance.
 ```java
 public class VersionCheckerRule implements ICheckerRule<IFileHeader>
 {
@@ -46,7 +46,8 @@ public class VersionCheckerRule implements ICheckerRule<IFileHeader>
     this.majorRev = majorRev;
     this.minorRev = minorRev;
   }
-....
+  ....
+}
 ```
 The class must provide the `applyRule` method. Pleas note that the generic paramter type of object is now realized with the type `IFileHeader`
 ```java
