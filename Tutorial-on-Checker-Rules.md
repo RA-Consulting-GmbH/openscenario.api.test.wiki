@@ -160,4 +160,55 @@ for (FileContentMessage message : simpleMessageLogger.getMessages())
 }
 ```
 
+You do not need to travers through the tree and search for instances. The scenario checker sequentially applies the rule to any instance of the designated type you realized in your your checker rule (here, `IFileHeader`). In our example it is obvious that only one instance of `IFileHeader` exisits in the tree. For other types like `IAct`, `IEvent` etc. many instances may available in the tree and any instance is checked.
+
+## Example: Ensure "Ego" is defined in the scenario.
+This example shows how to ensure that a scenario object with the name "Ego" is defined. Otherwise an error is issued. There is definitly a little bit more work to do, but it is straight forward. Obviouly IEntities (with its instances of IScenarioObjects is the right type to check);
+```java
+public class EgoCheckerRule implements ICheckerRule<IEntities>
+{
+...
+}
+```
+The `applyRule` looks like this:
+
+```java
+@Override
+ public void applyRule(IParserMessageLogger messageLogger, IEntities object)
+ {
+    boolean isEgoDefined = false;
+
+    // We are adding the validation code here
+    List<IScenarioObject> scenarioObjects = object.getScenarioObjects();
+    if (scenarioObjects != null && !scenarioObjects.isEmpty())
+    {
+      for (IScenarioObject scenarioObject : scenarioObjects)
+      {
+        if (scenarioObject.getName().toLowerCase().contentEquals("ego"))
+        {
+          isEgoDefined = true;
+          break;
+        }
+      }
+    }
+
+    if (!isEgoDefined)
+    {
+      ILocator locator = (ILocator) object.getAdapter(ILocator.class);
+      Textmarker textmarker = null;
+
+      if (locator != null)
+      {
+        textmarker = locator.getStartMarker();
+
+      }
+      messageLogger.logMessage(new FileContentMessage("No ego vehicle defined", ErrorLevel.ERROR, textmarker));
+    }
+}
+```
+The rule is added by
+```java
+scenarioChecker.addEntitiesCheckerRule(new EgoCheckerRule());
+```
+
 
