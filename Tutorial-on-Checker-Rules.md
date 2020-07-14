@@ -25,9 +25,10 @@ public interface ICheckerRule<T extends IOpenScenarioModelElement > {
    public void applyRule(IParserMessageLogger messageLogger, T object);
 }
 ```
+## First example
 Our first example will show you, how to ensure that the major revision is always 1 and the minor revision is always 0. If this rule is violated, a warning is issued.
 
-## Implementing the ICheckerRule interface 
+### Implementing the ICheckerRule interface 
 The first step is to define a class `VersionCheckerRule` that implements the `ICheckerRule` with the generic type `IFileHeader`. `IFileHeader` is the structure where you can access the majorRev and the minorRev property.
 
 As we want to use this class for any combination of expected major revisions and minor revisions, we hand over these parameters in the constructor and store them in the instance.
@@ -140,7 +141,7 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
 ```
 That's it. Our checker is now ready to be used.
 
-## How to apply rules during runtime
+### How to apply rules during runtime
 With our checker ready to be used, we can apply the checker rule to a loaded `IOpenScenario` tree. Please see [Getting started](https://github.com/ahege/openscenario.api.test/wiki/Getting-started) on how a tree is loaded from a file.
 
 ```java
