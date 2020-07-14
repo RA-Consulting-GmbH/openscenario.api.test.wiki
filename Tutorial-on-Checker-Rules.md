@@ -106,7 +106,7 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
      }
 }
 ```
-<sup>1</sup>Be aware, that generally, there might be objects that do not support the ILocator interface. E.g. if you load your sceanrio file from a binary file instead of an XML file, no text line and no column will be available.
+<sup>1</sup>Be aware, that generally, there might be objects that do not support the `ILocator` adapter. E.g. if you load your sceanrio file from a binary file instead of an XML file, no text line information and no column information would be available.
 
 The only thing that we are still missing is the warning to issue. We do this by adding an instance of a `FileContentMessage` with a message, an error level and a textmarker.
 ```java
