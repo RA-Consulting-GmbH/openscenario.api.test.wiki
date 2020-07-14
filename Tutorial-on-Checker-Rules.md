@@ -83,7 +83,7 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
     }
 }
 ```
-When we want to issue a warning, we have the great possibility to add locations. The user can than trace the warning to a line and to a column of a file. So let's get the location from the `object`. We do this by getting an ILocator adapter from the object. If an `ILocator` is supported, we would get an instance of ILocator.<sup>1</sup>
+When we want to issue a warning, we have the great possibility to add locations. The user can then trace the warning back to a line and to a column of the origonal file. So let's get the location from the `object`. We do this by requesting an `ILocator` adapter from the object. If an `ILocator` is supported, we would get an instance of `ILocator`.<sup>1</sup>
 
 ```java
 public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
