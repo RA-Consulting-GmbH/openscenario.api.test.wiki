@@ -132,8 +132,8 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
                                                        textmarker
                                                       ));
      }
-}```
-
+}
+```
 That's it.
 
 ## How to apply the rules during runtime
