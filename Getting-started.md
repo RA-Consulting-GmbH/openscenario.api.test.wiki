@@ -30,10 +30,10 @@ The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already 
 `Validation succeeded with 0 errors and 0 warnings.`  
 
 A failing validation
-`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar c:\temp\DoubleLaneChangerWithUnknownParameter.xosc`  
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar c:\temp\DoubleLaneChanger.xosc`  
 `\****************************************`  
 `\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
-`\****************************************`
+`\****************************************`  
 `Checking c:\temp\DoubleLaneChangerWithUnknownParameter.xosc`    
 `ERROR: Cannot resolve parameter 'UnknownParameter' (35,17)`  
 `ERROR: Cannot convert 'wrongDouble' to a double. Number format error. (71,39)`  
