@@ -69,7 +69,7 @@ So, these two methods deliver the exact same object instance when applied to the
 
 So these lines of code are still valid when the uml class `FileHeader` does not change from version 1.0 to version 1.2.
 ```java
-IOpenScenarioFlexElement flexElement=((IOpenScenarioFlexElement) openScenario).getChildElement(OscConstants.ELEMENT__FILE_HEADER);
+IOpenScenarioFlexElement flexElement= openScenario.getOpenScenarioFlexElement().getChildElement(OscConstants.ELEMENT__FILE_HEADER);
 Date date  = flexElement.getDateTimeProperty(OscConstants.ATTRIBUTE__DATE);
 Integer minorRef = flexElement.getUnsignedShortProperty(OscConstants.ATTRIBUTE__REV_MINOR);
 Integer majorRef = flexElement.getUnsignedShortProperty(OscConstants.ATTRIBUTE__REV_MAJOR);    
