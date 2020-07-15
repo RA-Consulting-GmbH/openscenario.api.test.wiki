@@ -149,7 +149,7 @@ for (IScenarioObject scenarioObject: scenarioObjects)
 OpenSCENARIO provide a mechanism to declare global parameters:
 ```xml
 <OpenSCENARIO>	
-  <FileHeader revMajor="0" revMinor="9" date="2017-02-24T10:00:00" description="Sample Scenario - Double Lane Changer" author="Andreas Biehn"/>
+  <FileHeader revMajor="1" revMinor="0" date="2020-07-24T10:00:00" description="Sample Scenario - parameter" author="ASAM"/>
   <ParameterDeclarations>
 	  <ParameterDeclaration name="testBoolean" value="false" parameterType="boolean"/>
 	  <ParameterDeclaration name="testInteger" value="1" parameterType="integer"/>
