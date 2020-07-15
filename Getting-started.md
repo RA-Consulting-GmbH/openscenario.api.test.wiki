@@ -163,7 +163,28 @@ OpenSCENARIO provide a mechanism to declare global parameters , right after the 
 ```
 When loading a scenario, the API allows to overwrite the default values from outside. We use a name value map and hand it over as an argument to the `load` method.
 
+```java
+Hashtable<String, String> injectedParameters = new Hashtable<String, String>();
+injectedParameters.put("testBoolean", "true");
+injectedParameters.put("testInteger", "2");
+injectedParameters.put("testUnsignedInt", "2");
+injectedParameters.put("testString", "injected");
+injectedParameters.put("testDateTime", "2018-02-24T10:00:00");
+injectedParameters.put("testUnsignedShort", "2");
+injectedParameters.put("testDouble", "2.0");
 
+// Creating the loader with a file resource locator and the injected parameters
+IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator(),injectedParamters);
+```
+The injected parameter values override the default values in the scenario file.
+
+Please be aware of the following restrictions
+* The injected parameters must be declared globally. Otherwise a warning is issued.
+* The values must be convertable to the target datatype of the declared parameter. The format must follow the format for XSD datatypes (as in the XML).
+* If conversion fails, an error is issued.
+* Only scenario definitions declare global paramters. It is not useful to declare them for catalogs.
+
+Please see [TestInjectedParameters.java](https://github.com/ahege/openscenario.api.test/blob/master/java/src/test/java/net/asam/openscenario/v1_0/test/TestInjectedParameters.java) for detailed tests on error handling.
 
 
 
