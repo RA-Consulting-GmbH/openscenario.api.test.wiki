@@ -161,7 +161,7 @@ OpenSCENARIO provide a mechanism to declare global parameters , right after the 
   </ParameterDeclarations>
 </OpenSCENARIO>
 ```
-When loading a scenario, the API allows to overwrite the default values from outside. We use a name value map and hand it over as an argument to the `load` method.
+When loading a scenario, the API allows to override the default values from outside. We use a name value map and hand it over as an argument to the `load` method.
 
 ```java
 Hashtable<String, String> injectedParameters = new Hashtable<String, String>();
