@@ -1,7 +1,7 @@
 This article is about some fundamental aspects in the API's artchitecture. It may help you you to understand the intention behind the design decisions and also gives you a entry point in coding.
 
 # Generative Approach
-The backbone of the OpenSCENARIO API is represented by classes, enumerations and interfaces generated from a released OpenSCENARIO model. Therefore, the API is tightly coupled to the model. Better: To a version of the OpenSCENARIO model.
+The backbone of the OpenSCENARIO API is represented by classes, enumerations and interfaces generated from a released OpenSCENARIO model. Therefore, the API is tightly coupled to the model.
 
 This paradigm makes the API highly consistent to the UML model. If we have a class in the UML model called `LaneChangeTarget` we will find a corresponding interface `ILaneChangeTarget` in the package `net.asam.openscenario.v1_0.api`. If this class has a property called `relativeTargetLane`, we can be sure that there is a corresponding getter in the interface which is called `getRelativeTargetLane`. Consistently, if this model property `relativeTargetLane` is of the model type `RelativeTargetLane` the getter will return a result of `IRelativeTargetLane`.
 
