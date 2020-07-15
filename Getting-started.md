@@ -1,8 +1,8 @@
 A great  source of how to start using the API might be the test sources under `./java/src/test/java`. 
 
 Generally there are two major use cases for using the library.
-* A a standalone checker. A command line application that is called to validate an OpenSCENARIO file.
-* As an embedded library. Embedding the programming interface and the library to add read capability to your own programs.
+* **As a standalone checker**. A command line application that is called to validate an OpenSCENARIO file.
+* **As an embedded library**. Embedding the programming interface and add read capability to your own programs.
 
 # Standalone Checker
 To use the library as a standalone program you would typically use the self-contained package `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions.
