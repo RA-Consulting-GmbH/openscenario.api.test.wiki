@@ -145,4 +145,22 @@ for (IScenarioObject scenarioObject: scenarioObjects)
   }
 }
 ```
+## Example: Checking a file and inject parameter values from ouside
+OpenSCENARIO provide a mechanism to declare global parameters:
+```xml
+<OpenSCENARIO>	
+  <FileHeader revMajor="0" revMinor="9" date="2017-02-24T10:00:00" description="Sample Scenario - Double Lane Changer" author="Andreas Biehn"/>
+  <ParameterDeclarations>
+	  <ParameterDeclaration name="testBoolean" value="false" parameterType="boolean"/>
+	  <ParameterDeclaration name="testInteger" value="1" parameterType="integer"/>
+	  <ParameterDeclaration name="testUnsignedInt" value="1" parameterType="unsignedInt"/>
+	  <ParameterDeclaration name="testString" value="testString" parameterType="string"/>
+	  <ParameterDeclaration name="testDateTime" value="2017-02-24T10:00:00" parameterType="dateTime"/>
+	  <ParameterDeclaration name="testUnsignedShort" value="5" parameterType="unsignedShort"/>
+	  <ParameterDeclaration name="testDouble" value="1.1" parameterType="double"/>
+  </ParameterDeclarations>
+</OpenSCENARIO>
+```
+
+
 
