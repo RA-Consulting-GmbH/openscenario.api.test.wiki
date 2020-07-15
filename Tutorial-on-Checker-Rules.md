@@ -1,5 +1,5 @@
-This tutorial is about, how to implement your own checker rules and apply them to a loaded tree.
-This tutorial applies to the java platform but the architecture is the same for any other supported platform.
+This tutorial assists when implementing our own checker rules and apply them to a loaded tree.
+It applies to the java platform and shows the overall principles. It can weasily be transferred to other supported programming platform.
 # Checker Rules
 Checker rules are constraints on model object instances that are either defined implicitly in the standard or on your own need. When you want to ensure authoring rules and guidelines that apply only for your company or your partner, the checker rules API is a good choice where to implement your own validation. With a minimal effort, you will implement your own checker rule, add it to a checker and start the validation of your loaded tree. A message  logger will pick up any violation to your given rule with the exact location in your original file. This tutorial will show you how to write your own checker rules.
 
