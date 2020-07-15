@@ -69,7 +69,7 @@ IOpenScenarioFlexElement flexElement=((IOpenScenarioFlexElement) openScenario).g
 ```
 So, these two methods deliver the exact same object instance when applied to the same parent object. The main and important difference is that the second example could also return a `net.asam.openscenario.v1_2.api.IFileHeader` in the future, if `OscConstants.ELEMENT__FILE_HEADER` is still supported for version 1.2.
 
-So these lines of code are still valid when the uml class `FileHeader` does not change from version 1.0 to version 1.2.
+The next lines of code are still valid when the uml class `FileHeader` does not change from version 1.0 to version 1.2.
 ```java
 IOpenScenarioFlexElement flexElement= openScenario.getOpenScenarioFlexElement().getChildElement(OscConstants.ELEMENT__FILE_HEADER);
 Date date  = flexElement.getDateTimeProperty(OscConstants.ATTRIBUTE__DATE);
@@ -79,4 +79,4 @@ String description = flexElement.getStringProperty(OscConstants.ATTRIBUTE__DESCR
 ```
 
 ## Alternatives for Version Management
-Consider to use the [Adapter-pattern](https://en.wikipedia.org/wiki/Adapter_pattern) before you integrate the API in your source code. As an alternative contibute a set of adapters to the project in the future and make the adopters available for all OpenSCENARIO programmers.
+Consider to use the [Adapter-pattern](https://en.wikipedia.org/wiki/Adapter_pattern) before you integrate the API in your source code. As an alternative, contibute a set of adapters to the project in the future and make the adopters available for all OpenSCENARIO programmers.
