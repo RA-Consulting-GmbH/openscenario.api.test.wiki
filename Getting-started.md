@@ -86,12 +86,11 @@ if (!messageLogger.getMessagesFilteredByWorseOrEqualToErrorLevel(ErrorLevel.ERRO
 When checking a file and resolve its imports from catalog, use the `XmlScenarioImportLoaderFactory` to create a loader. Then the catalog references are resolved and the errors and warnings from the catalog files are picked up in a separate logger.
 
 ```java
-// Creating a message Logger to pick up the messages
+// Creating a message logger to pick up the messages
 SimpleMessageLogger messageLogger = new SimpleMessageLogger(ErrorLevel.INFO);
 
-// create another messageLogger for logging the messages that occur from imported files
+// create another message logger for picking up the messages that occur from imported files
 SimpleMessageLogger catalogMessageLogger = new SimpleMessageLogger(ErrorLevel.INFO);
-
 
 // Instantiating the factory
 IScenarioLoaderFactory loaderFactory = new XmlScenarioImportLoaderFactory(
