@@ -182,7 +182,7 @@ Please be aware of the following restrictions
 * The injected parameters must be declared globally. Otherwise a warning is issued.
 * The values must be convertable to the target datatype of the declared parameter. The format must follow the format for XSD datatypes (as in the XML).
 * If conversion fails, an error is issued.
-* Only scenario definitions declare global paramters. It is not useful to declare them for catalogs.
+* Only scenario definitions declare global parameters. It is not useful to declare them for catalogs.
 
 Please see [TestInjectedParameters.java](https://github.com/ahege/openscenario.api.test/blob/master/java/src/test/java/net/asam/openscenario/v1_0/test/TestInjectedParameters.java) for detailed tests on error handling.
 
