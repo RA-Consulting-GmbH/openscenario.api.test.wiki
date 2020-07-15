@@ -31,7 +31,8 @@ Options:
 Checking c:\temp\DoubleLaneChanger.xosc  
 Validation succeeded with 0 errors and 0 warnings.  
 ```
-A failing validation  
+A failing validation
+  
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DefectScenario.xosc`  
 
 ```
