@@ -146,7 +146,7 @@ for (IScenarioObject scenarioObject: scenarioObjects)
 }
 ```
 ## Example: Checking a file and inject parameter values from ouside
-OpenSCENARIO provide a mechanism to declare global parameters , right after the FileHeader element:
+OpenSCENARIO provide a mechanism to declare global parameters , right after the `FileHeader` element:
 ```xml
 <OpenSCENARIO>	
   <FileHeader revMajor="1" revMinor="0" date="2020-07-24T10:00:00" description="Sample Scenario - parameter" author="ASAM"/>
