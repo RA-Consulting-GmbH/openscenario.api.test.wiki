@@ -54,7 +54,7 @@ Validation failed with 2 errors and 0 warnings.
 Program version 1.0.0
 ```
 # Embedding the Library
-To use the OpenSCENARIO as an embedded library we would typically use the compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case we might want to manage the dependencied to third-party-libraries within our enclosing project. Please see `pom.xml` for third-party-dependencies.
+To use the OpenSCENARIO as an embedded library we would typically use the compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case we might want to manage the dependencied to third-party-libraries within our enclosing project. Please see [maven`pom.xml`](https://github.com/ahege/openscenario.api.test/blob/master/java/pom.xml) for third-party-dependencies.
 
 ## Example: Checking a single file
 When checking a single file with no catalog implications, use the `XmlScenarioLoaderFactory` to create a loader.
