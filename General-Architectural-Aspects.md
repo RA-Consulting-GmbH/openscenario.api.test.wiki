@@ -56,7 +56,7 @@ The drawback is that with every new version, we have to deal with a complete new
 
 # Compile Time Support and Generic Interface
 As said, the API propagates a clean separation of versions which results in different set of artefacts (classes, enumerations, interfaces) for each version. On the other hand, the API respects the need on being flexible at runtime and clearly identifies the extra amount of work that might result from integrating a whole new set of version dependent artefacts. Therefore, every class additionally supports the interface `IOpenScenarioFlexElement`. This interface itself is independent from a version and might be used when dealing with different version dependent sets is unhandy or inappropriate. The functions of these interface are usually used with version dependent keys which might be still supported in the future. If this is the case, they imply a minimum amount of work for integrating a new version. Especially, when only a few changes are made from version to version.
-This, of course, comes on the expense of compile time support and easily can lead to runtime errors. So, using this interface, we should pay extra attention to changes because the compiler can't.
+This, of course, comes on the expense of compile time support and can easily lead to runtime errors. So, using this interface, we should pay extra attention to changes because the compiler can't.
 
 The example shows the usage of the interface:
 This first line uses the compile time and type-safe interface `IFileHeader`
@@ -77,3 +77,6 @@ Integer minorRef = flexElement.getUnsignedShortProperty(OscConstants.ATTRIBUTE__
 Integer majorRef = flexElement.getUnsignedShortProperty(OscConstants.ATTRIBUTE__REV_MAJOR);    
 String description = flexElement.getStringProperty(OscConstants.ATTRIBUTE__DESCRIPTION);    
 ```
+
+## Alternatives for Version Management
+Consider to use the [Adapter-pattern](https://en.wikipedia.org/wiki/Adapter_pattern) before you integrate the API in your source code. As an alternative contibute a set of adapters to the project in the future and make the adopters available for all OpenSCENARIO programmers.
