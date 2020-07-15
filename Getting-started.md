@@ -146,7 +146,7 @@ for (IScenarioObject scenarioObject: scenarioObjects)
 }
 ```
 ## Example: Checking a file and inject parameter values from ouside
-OpenSCENARIO provide a mechanism to declare global parameters:
+OpenSCENARIO provide a mechanism to declare global parameters , right after the FileHeader element:
 ```xml
 <OpenSCENARIO>	
   <FileHeader revMajor="1" revMinor="0" date="2020-07-24T10:00:00" description="Sample Scenario - parameter" author="ASAM"/>
@@ -161,6 +161,9 @@ OpenSCENARIO provide a mechanism to declare global parameters:
   </ParameterDeclarations>
 </OpenSCENARIO>
 ```
+When loading a scenario, the API allows to overwrite the default values from outside. We use a name value map and hand it over as an argument to the `load` method.
+
+
 
 
 
