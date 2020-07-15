@@ -1,4 +1,4 @@
-A great  source of how to start using the API might be the test sources under `./java/src/test/java`. 
+A great source of how to start using the API might be the test sources under `./java/src/test/java`. 
 
 Generally there are two major use cases for using the library.
 * **As a standalone checker**. A command line application that is called to validate an OpenSCENARIO file.
@@ -21,7 +21,7 @@ Options:
 -v      program version
 ```  
 
-## Checking a file
+## Checking a File
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DoubleLaneChanger.xosc`  
 
 ```
@@ -53,7 +53,7 @@ Validation failed with 2 errors and 0 warnings.
 \****************************************  
 Program version 1.0.0
 ```
-# Embedding the library
+# Embedding the Library
 To use the OpenSCENARIO as an embedded library we would typically use the compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case we might want to manage the dependencied to third-party-libraries within our enclosing project. Please see `pom.xml` for third-party-dependencies.
 
 ## Example: Checking a single file
