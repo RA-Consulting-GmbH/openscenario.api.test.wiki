@@ -1,4 +1,4 @@
-This article is about some fundamental aspects in the API's artchitecture. It may help you you to understand the intention behind the design decissions and also gives you a entry point in coding.
+This article is about some fundamental aspects in the API's artchitecture. It may help you you to understand the intention behind the design decisions and also gives you a entry point in coding.
 
 # Generative Approach
 The backbone of the OpenSCENARIO API is represented by classes, enumerations and interfaces generated from a released OpenSCENARIO model. Therefore, the API is tightly coupled to the model. Better: To a version of the OpenSCENARIO model.
