@@ -24,29 +24,34 @@ Options:
 ## Checking a file
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DoubleLaneChanger.xosc`  
 
-`\****************************************`  
-`\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
-`\****************************************`  
-`Checking c:\temp\DoubleLaneChanger.xosc`  
-`Validation succeeded with 0 errors and 0 warnings.`  
-
+```
+\****************************************  
+\* ASAM OpenSCENARIO 1.0 Checker (2020) *  
+\****************************************  
+Checking c:\temp\DoubleLaneChanger.xosc  
+Validation succeeded with 0 errors and 0 warnings.  
+```
 A failing validation  
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DoubleLaneChangerWithUnknownParameter.xosc`  
-`\****************************************`  
-`\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
-`\****************************************`  
-`Checking c:/temp/DoubleLaneChangerWithUnknownParameter.xosc`  
-`ERROR: Cannot resolve parameter 'UnknownParameter' (35,17)`  
-`ERROR: Cannot convert 'wrongDouble' to a double. Number format error. (71,39)`  
-`Validation failed with 2 errors and 0 warnings.`
 
+```
+\****************************************  
+\* ASAM OpenSCENARIO 1.0 Checker (2020) *  
+\****************************************  
+Checking c:/temp/DoubleLaneChangerWithUnknownParameter.xosc  
+ERROR: Cannot resolve parameter 'UnknownParameter' (35,17)  
+ERROR: Cannot convert 'wrongDouble' to a double. Number format error. (71,39)  
+Validation failed with 2 errors and 0 warnings.
+```
 ## Showing the program version
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar -v`
-`\****************************************`  
-`\* ASAM OpenSCENARIO 1.0 Checker (2020) *`  
-`\****************************************`  
-`Program version 1.0.0`
 
+```
+\****************************************  
+\* ASAM OpenSCENARIO 1.0 Checker (2020) *  
+\****************************************  
+Program version 1.0.0
+```
 # Embedding the library
 To use the OpenSCENARIO as an embedded library you would typically use the compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case you might want to manage the dependencied to third-party-libraries within your enclosing project. Please see `pom.xml` for third-party-dependencies.
 
