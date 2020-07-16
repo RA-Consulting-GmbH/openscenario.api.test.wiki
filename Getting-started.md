@@ -48,7 +48,7 @@ Validation failed with 2 errors and 0 warnings.
 It is possible to inject parameters into the ASAM OpenSCENARIO checker. Use `-paramsfile`to specify a filename for the parameters.  
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DoubleLaneChanger.xosc -paramsfile params.conf`
 
-In the parameter file (here `params.conf`) we define name/value pairs. One line per definition. name and value. We use tab as a delimeter:
+In the parameter file (here `params.conf`) we define name/value pairs. One line per definition. We use tab as a delimeter between name and value:
 ```
 # This is a parameter file
 testBoolean	true
@@ -65,13 +65,13 @@ Use # for comments.
 \* ASAM OpenSCENARIO 1.0 Checker (2020) *  
 \****************************************  
 Used Parameters:
-	testBoolean	true
-	testDateTime	2018-02-24T10:00:00
-	testDouble	2.0
-	testInteger	2
-	testString	injected
-	testUnsignedInt	2
-	testUnsignedShort	2
+|testBoolean|true|
+|testDateTime|2018-02-24T10:00:00|
+|testDouble|2.0|
+|testInteger|2|
+|testString|injected|
+|testUnsignedInt|2|
+|testUnsignedShort|2|
 Checking c:\temp\DoubleLaneChanger.xosc  
 Validation succeeded with 0 errors and 0 warnings.  
 ```
