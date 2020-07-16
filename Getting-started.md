@@ -45,7 +45,7 @@ ERROR: Cannot convert 'wrongDouble' to a double. Number format error. (71,39)
 Validation failed with 2 errors and 0 warnings.
 ```
 ## Injecting Parameters
-It is possible to inject parameters into the ASAm OpenSCENARIO checker. Use `-paramsfile`to specify a filename for the parameters.
+It is possible to inject parameters into the ASAm OpenSCENARIO checker. Use `-paramsfile`to specify a filename for the parameters.  
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DoubleLaneChanger.xosc -paramsfile params.conf`
 
 In the paramter file we define name/value pairs. One line per definition. name and value. We use tab as a delimeter:
