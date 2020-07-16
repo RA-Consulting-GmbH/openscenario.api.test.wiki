@@ -75,6 +75,10 @@ Used Parameters:
  | testUnsignedInt | 2 
  | testUnsignedShort | 2 
 Checking c:\temp\DoubleLaneChanger.xosc  
+Markdown | Less | Pretty
+--- | --- | ---
+*Still* | `renders` | **nicely**
+1 | 2 | 3
 Validation succeeded with 0 errors and 0 warnings.  
 ```
 ## Showing the program version
