@@ -5,7 +5,7 @@ Generally there are two major use cases for using the library.
 * **As an embedded library**. Embedding the programming interface and add read capability to our own programs.
 
 # Standalone Checker
-To use the library as a standalone program we would typically use the self-contained package `net.asam.openscenario.v1_0.reader-X.Y.Z-SNAPSHOT-jar-with-dependencies.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions.
+To use the library as a standalone program we would typically use the self-contained package `net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions.
 
 The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already set. Start with:
 
@@ -15,10 +15,10 @@ The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already 
 \****************************************  
 \* ASAM OpenSCENARIO 1.0 Checker (2020) *  
 \****************************************  
-OpenScenarioChecker [option]  
-Options:  
-[input] input file name  
--v      program version
+Usage: [inputfile] [-paramsfile injectedParameterFile]|[-v]
+inputfile  the file to be validated"
+injectedParameterFile  a file with name value pairs. One line per name/value pair. tab separated
+-v  program version
 ```  
 
 ## Checking a File
@@ -44,6 +44,23 @@ ERROR: Cannot resolve parameter 'UnknownParameter' (35,17)
 ERROR: Cannot convert 'wrongDouble' to a double. Number format error. (71,39)  
 Validation failed with 2 errors and 0 warnings.
 ```
+## Injecting Parameters
+It is possible to inject parameters into the ASAm OpenSCENARIO checker. Use `-paramsfile`to specify a filename for the parameters.
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DoubleLaneChanger.xosc -paramsfile params.conf`
+
+In the paramter file we define name/value pairs. One line per definition. name and value. We use tab as a delimeter:
+```
+# This is a parameter file
+testBoolean	true
+testInteger	2
+testUnsignedIn	2
+testString	injected
+testDateTime	2018-02-24T10:00:00
+testUnsignedShort	2
+testDouble	2.0
+```
+Use # for comments.
+
 ## Showing the program version
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar -v`
 
