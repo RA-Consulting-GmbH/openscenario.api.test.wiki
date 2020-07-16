@@ -65,14 +65,14 @@ Use # for comments.
 \* ASAM OpenSCENARIO 1.0 Checker (2020) *  
 \****************************************  
 Used Parameters:
---- | --- 
-| testBoolean | true
-| testDateTime | 2018-02-24T10:00:00
-| testDouble | 2.0
-| testInteger | 2
-| testString | injected
-| testUnsignedInt | 2
-| testUnsignedShort | 2
+--- | --- | ---
+ | testBoolean | true
+ | testDateTime | 2018-02-24T10:00:00
+ | testDouble | 2.0
+ | testInteger | 2
+ | testString | injected
+ | testUnsignedInt | 2
+ | testUnsignedShort | 2
 Checking c:\temp\DoubleLaneChanger.xosc  
 Validation succeeded with 0 errors and 0 warnings.  
 ```
