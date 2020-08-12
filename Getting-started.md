@@ -5,7 +5,7 @@ Generally there are two major use cases for using the library.
 * **As an embedded library**. Embedding the programming interface and add read capability to our own programs.
 
 # Standalone Checker
-To use the library as a standalone program we would typically use the self-contained package `net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions.
+To use the library as a standalone program we would typically use the self-contained package `net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar`. See the [README.MD](https://github.com/ra-consulting-gmbh/openscenario.api.test/blob/master/README.md) file in the project root for building instructions.
 
 The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already set. Start with:
 
@@ -85,7 +85,7 @@ Validation succeeded with 0 errors and 0 warnings.
 Program version 1.0.0
 ```
 # Embedding the Library
-To use the OpenSCENARIO as an embedded library we would typically use the compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z.jar`. See the [README.MD](https://github.com/ahege/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case we might want to manage the dependencied to third-party-libraries within our enclosing project. Please see [maven`pom.xml`](https://github.com/ahege/openscenario.api.test/blob/master/java/pom.xml) for third-party-dependencies.
+To use the OpenSCENARIO as an embedded library we would typically use the compiled package that has third party dependencies `net.asam.openscenario.v1_0.reader-X.Y.Z.jar`. See the [README.MD](https://github.com/ra-consulting-gmbh/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. In this case we might want to manage the dependencied to third-party-libraries within our enclosing project. Please see [maven`pom.xml`](https://github.com/ra-consulting-gmbh/openscenario.api.test/blob/master/java/pom.xml) for third-party-dependencies.
 
 ## Example: Checking a single file
 When checking a single file with no catalog implications, use the `XmlScenarioLoaderFactory` to create a loader.
@@ -215,7 +215,7 @@ Please be aware of the following restrictions
 * If conversion fails, an error is issued.
 * Only scenario definitions declare global parameters. It is not useful to declare them for catalogs.
 
-Please see [TestInjectedParameters.java](https://github.com/ahege/openscenario.api.test/blob/master/java/src/test/java/net/asam/openscenario/v1_0/test/TestInjectedParameters.java) for detailed tests on error handling.
+Please see [TestInjectedParameters.java](https://github.com/ra-consulting-gmbh/openscenario.api.test/blob/master/java/src/test/java/net/asam/openscenario/v1_0/test/TestInjectedParameters.java) for detailed tests on error handling.
 
 
 
