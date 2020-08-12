@@ -161,7 +161,7 @@ scenarioChecker.checkScenario(simpleMessageLogger, openScenario);
 // Now check the picked up messages
 for (FileContentMessage message : simpleMessageLogger.getMessages())
 {
-  // do somethong with the messaged that are picked up during the check
+  // do something with the messaged that are picked up during the check
 }
 ```
 
