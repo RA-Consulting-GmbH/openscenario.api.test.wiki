@@ -142,7 +142,7 @@ public void applyRule(IParserMessageLogger messageLogger, IFileHeader object)
 That's it. Our checker is now ready to be used.
 
 ### How to apply rules during runtime
-With our checker ready to be used, we can apply the checker rule to a loaded `IOpenScenario` tree. Please see [Getting started](https://github.com/ahege/openscenario.api.test/wiki/Getting-started) on how a tree is loaded from a file.
+With our checker ready to be used, we can apply the checker rule to a loaded `IOpenScenario` tree. Please see [Getting started](https://github.com/ra-consulting-gmbh/openscenario.api.test/wiki/Getting-started) on how a tree is loaded from a file.
 
 ```java
 // the root of the tree is available in the IOpenScenario openScenario variable
