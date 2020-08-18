@@ -45,34 +45,32 @@ Validation failed with 2 errors and 0 warnings.
 ```
 ## Injecting Parameters
 It is possible to inject parameters into the ASAM OpenSCENARIO checker. Use `-paramsfile`to specify a filename for the parameters.  
-`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./ScenarioExample.xosc -paramsfile params.conf`
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./InjectedparamsExample.xosc -paramsfile params.conf`
 
 In the parameter file (here `params.conf`) we define name/value pairs. One line per definition. We use tab as a delimeter between name and value:
 ```
-# This is a parameter file
-testBoolean	true
-testInteger	2
-testUnsignedIn	2
-testString	injected
-testDateTime	2018-02-24T10:00:00
-testUnsignedShort	2
-testDouble	2.0
+# Switch host vehicle and target vehicle
+# HostVehicle -  Was: "car_white" override: "car_red"
+# TargetVehicle -  Was: "car_red override: "car_white"
+
+HostVehicle	car_red
+TargetVehicle	car_white
+
+# Overriding ego start speed (EgoStartS):
+# EgoStartS -  Was: 50 override: 60
+EgoStartS	60
 ```
 Use # for comments.
 ```
-\****************************************  
-\* ASAM OpenSCENARIO 1.0 Checker (2020) *  
-\****************************************  
+****************************************
+* ASAM OpenSCENARIO 1.0 Checker (2020) *
+****************************************
 Used Parameters:
-   testBoolean        true
-   testDateTime       2018-02-24T10:00:00
-   testDouble         2.0
-   testInteger        2  
-   testString         injected   
-   testUnsignedInt    2  
-   testUnsignedShort  2  
-Checking c:\temp\ScenarioExample.xosc  
-Validation succeeded with 0 errors and 0 warnings.  
+        EgoStartS       60
+        HostVehicle     car_red
+        TargetVehicle   car_white
+Checking '\InjectedParamsExample.xosc'
+Validation succeeded with 0 errors and 0 warnings.
 ```
 ## Showing the program version
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar -v`
