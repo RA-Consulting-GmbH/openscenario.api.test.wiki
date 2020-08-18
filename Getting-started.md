@@ -45,7 +45,7 @@ Validation failed with 2 errors and 0 warnings.
 ```
 ## Injecting Parameters
 It is possible to inject parameters into the ASAM OpenSCENARIO checker. Use `-paramsfile`to specify a filename for the parameters.  
-`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./InjectedparamsExample.xosc -paramsfile params.conf`
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./InjectedParamsExample.xosc -paramsfile params.conf`
 
 In the parameter file (here `params.conf`) we define name/value pairs. One line per definition. We use tab as a delimeter between name and value:
 ```
