@@ -28,7 +28,7 @@ injectedParameterFile  a file with name value pairs. One line per name/value pai
 \****************************************  
 \* ASAM OpenSCENARIO 1.0 Checker (2020) *  
 \****************************************  
-Checking c:\temp\DoubleLaneChanger.xosc  
+Checking c:\temp\ScenarioExample.xosc  
 Validation succeeded with 0 errors and 0 warnings.  
 ```
 A failing validation
@@ -72,7 +72,7 @@ Used Parameters:
    testString         injected   
    testUnsignedInt    2  
    testUnsignedShort  2  
-Checking c:\temp\DoubleLaneChanger.xosc  
+Checking c:\temp\ScenarioExample.xosc  
 Validation succeeded with 0 errors and 0 warnings.  
 ```
 ## Showing the program version
