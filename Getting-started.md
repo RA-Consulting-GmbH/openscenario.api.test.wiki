@@ -33,15 +33,14 @@ Validation succeeded with 0 errors and 0 warnings.
 ```
 A failing validation
   
-`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DefectScenario.xosc`  
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DefectExample.xosc`  
 
 ```
 \****************************************  
 \* ASAM OpenSCENARIO 1.0 Checker (2020) *  
 \****************************************  
-Checking c:/temp/DefectScenario.xosc  
-ERROR: Cannot resolve parameter 'UnknownParameter' (35,17)  
-ERROR: Cannot convert 'wrongDouble' to a double. Number format error. (71,39)  
+Checking c:/temp/DefectExample.xosc  
+ERROR: Cannot resolve parameter 'DefectParameter' (41,53)
 Validation failed with 2 errors and 0 warnings.
 ```
 ## Injecting Parameters
