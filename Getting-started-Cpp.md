@@ -3,8 +3,8 @@ A great source of how to start using the API are the test sources under `./cpp/a
 ---
 **Remark:**
 We have here two kinds of version:
-1. The openSCENARIO protocol version, currently 1.0, and
-2. The version of the implementation X.Y.Z of protocol 1.0 .
+1. The OpenSCENARIO standard version, currently 1.0, and
+2. The version of the implementation X.Y.Z of standard 1.0 .
 ---
 
 
@@ -96,7 +96,7 @@ Result:
 ****************************************
 Program version 0.9.0
 ```
-Telling us that this version supports openSCENARIO protocol 1.0 and the version of the implementation is 0.9.0 .
+Telling us that this version supports OpenSCENARIO standard 1.0 and the version of the implementation is 0.9.0 .
 # Embedding the Library
 To use the OpenSCENARIO as an embedded library we use the compiled library  `libOpenScenarioLibV_1_0` on Linux and on Windows. Both libraries on Linux as well on Windows have third party dependencies. See the [README.MD](https://github.com/ra-consulting-gmbh/openscenario.api.test/blob/master/README.md) file in the project root for building instructions. We have the choice to either use either the
 * **static version** of the library which then includes all third party libraries in one monolithic library file `libOpenScenarioV_1_0.a` on Linux and `libOpenScenarioV_1_0.lib` on Windows or we build the
