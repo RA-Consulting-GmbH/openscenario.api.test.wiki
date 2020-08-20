@@ -32,11 +32,11 @@ This will generate the following output:
 ****************************************
 * ASAM OpenSCENARIO 1.0 Checker (2020) *
 ****************************************
-OpenScenarioChecker [option] [-p]
+OpenScenarioChecker [[-i <filename> [-p <paramfilename>]] | -v]
 Options:
--i	input file name for the file to be validated
+-i	<filename> file to be validated
+-p	<paramfilename> a file with name/value pairs. One line per name/value pair. tab separated
 -v	print program version
--p	a file with name/value pairs. One line per name/value pair. tab separated
 ```  
 
 ## Checking a File
