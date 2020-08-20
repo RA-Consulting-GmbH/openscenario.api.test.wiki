@@ -15,16 +15,17 @@ The main class (net.asam.openscenario.v1_0.main.OpenScenarioChecker) is already 
 ****************************************  
 * ASAM OpenSCENARIO 1.0 Checker (2020) *  
 ****************************************  
-Usage: [inputfile] [-paramsfile injectedParameterFile]|[-v]
-inputfile  the file to be validated"
-injectedParameterFile  a file with name value pairs. One line per name/value pair. tab separated
--v  program version
+Usage: [[-i <filename> [-p <paramfilename>]] | -v]
+Options:
+-i	<filename> file to be validated
+-p	<paramfilename> a file with name/value pairs. One line per name/value pair. tab separated
+-v	print program version
 ```  
 
 ## Checking a File
 See [doc/examples/simpleExample](https://github.com/RA-Consulting-GmbH/openscenario.api.test/tree/master/doc/examples/simpleExample)  
   
-`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./ScenarioExample.xosc`    
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar -i ./ScenarioExample.xosc`    
 
 ```
 ****************************************  
@@ -36,7 +37,7 @@ Validation succeeded with 0 errors and 0 warnings.
 A failing validation
 See [doc/examples/defectExample](https://github.com/RA-Consulting-GmbH/openscenario.api.test/tree/master/doc/examples/defectExample)  
    
-`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./DefectExample.xosc`  
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar -i ./DefectExample.xosc`  
 
 
 ```
@@ -52,7 +53,7 @@ See [doc/examples/injectedParamsExample](https://github.com/RA-Consulting-GmbH/o
 
 It is possible to inject parameters into the ASAM OpenSCENARIO checker. Use `-paramsfile`to specify a filename for the parameters.  
 
-`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./InjectedParamsExample.xosc -paramsfile params.conf`   
+`java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar -i ./InjectedParamsExample.xosc -p params.conf`   
 
 In the parameter file (here `params.conf`) we define name/value pairs. One line per definition. We use tab as a delimiter between name and value:
 ```
