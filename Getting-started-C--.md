@@ -1,4 +1,3 @@
-# Getting started C++
 A great source of how to start using the API are the test sources under `./cpp/applications/openScenarioTester/V_1_0/src`.
 
 ---
