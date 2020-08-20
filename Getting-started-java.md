@@ -211,7 +211,7 @@ injectedParameters.put("testDouble", "2.0");
 // Creating the loader
 IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator());
 // Load the scenario with the injected parameters
-loader.load(messageLogger, injectedParamters);
+loader.load(messageLogger, injectedParameters);
 ```
 The injected parameter values override the default values in the scenario file.
 
