@@ -27,9 +27,9 @@ See [doc/examples/simpleExample](https://github.com/RA-Consulting-GmbH/openscena
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar ./ScenarioExample.xosc`    
 
 ```
-\****************************************  
-\* ASAM OpenSCENARIO 1.0 Checker (2020) *  
-\****************************************  
+****************************************  
+* ASAM OpenSCENARIO 1.0 Checker (2020) *  
+****************************************  
 Checking c:\temp\ScenarioExample.xosc  
 Validation succeeded with 0 errors and 0 warnings.  
 ```
@@ -40,9 +40,9 @@ See [doc/examples/defectExample](https://github.com/RA-Consulting-GmbH/openscena
 
 
 ```
-\****************************************  
-\* ASAM OpenSCENARIO 1.0 Checker (2020) *  
-\****************************************  
+****************************************  
+* ASAM OpenSCENARIO 1.0 Checker (2020) *  
+****************************************  
 Checking c:/temp/DefectExample.xosc  
 ERROR: Cannot resolve parameter 'DefectParameter' (41,53)
 Validation failed with 2 errors and 0 warnings.
@@ -83,9 +83,9 @@ Validation succeeded with 0 errors and 0 warnings.
 `java -jar net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar -v`
 
 ```
-\****************************************  
-\* ASAM OpenSCENARIO 1.0 Checker (2020) *  
-\****************************************  
+****************************************  
+* ASAM OpenSCENARIO 1.0 Checker (2020) *  
+****************************************  
 Program version 1.0.0
 ```
 # Embedding the Library
@@ -208,8 +208,10 @@ injectedParameters.put("testDateTime", "2018-02-24T10:00:00");
 injectedParameters.put("testUnsignedShort", "2");
 injectedParameters.put("testDouble", "2.0");
 
-// Creating the loader with a file resource locator and the injected parameters
-IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator(),injectedParamters);
+// Creating the loader
+IScenarioLoader loader = loaderFactory.createLoader(new FileResourceLocator());
+// Load the scenario with the injected parameters
+loader.load(messageLogger, injectedParamters);
 ```
 The injected parameter values override the default values in the scenario file.
 
