@@ -107,14 +107,14 @@ The example contains a simple configuration file and a directory to be checked. 
 This is the file structure of the example.
 
 ```
-ciExampleSimple
-|- directoryToCheck
-  |- Catalogs
-    |- DriverCatalog.xosc
-    |- RouteCatalog.xosc
-    |- VehicleCatalog.xosc
-  |- OpenSCENARIO.xsd
-  |- simpleImport.xosc
-|- conf.yml
+|-ciExampleSimple
+  |- directoryToCheck
+    |- Catalogs
+      |- DriverCatalog.xosc
+      |- RouteCatalog.xosc
+      |- VehicleCatalog.xosc
+    |- OpenSCENARIO.xsd
+    |- simpleImport.xosc
+  |- conf.yml
 ```
-
+## The configuration file
