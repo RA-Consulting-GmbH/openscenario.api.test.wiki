@@ -23,7 +23,7 @@ d:\clonedProjectFolder\java\target>set CLASSPATH=net.asam.openscenario.v1_0.read
 ```
  * Start the executable
 ```
-Start executing the checker without an command line argument.
+Start executing the checker without any command line argument.
 ```
 d:\clonedProjectFolder\java\target>java net.asam.openscenario.v1_0.main.OpenScenarioCiChecker
 ```
