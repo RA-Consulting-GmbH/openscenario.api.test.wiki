@@ -117,4 +117,45 @@ This is the file structure of the example.
     |- simpleImport.xosc
   |- conf.yml
 ```
+## Running the example
+(This is shown using the windows command line).
+
+ * Follow the [Building the Sources](https://github.com/RA-Consulting-GmbH/openscenario.api.test/blob/master/README.md#java) instructions.
+ * Change to the `target` folder of the project:
+```
+d:\clonedProjectFolder\java>cd target
+```
+ * Add the installed jar file to the classpath.
+```
+d:\clonedProjectFolder\java\target>set CLASSPATH=net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar
+```
+ * Start the executable
+```d:\clonedProjectFolder\java\target>java net.asam.openscenario.v1_0.main.OpenScenarioCiChecker  -conf "../../doc/examples/ciExampleSimple/conf.yml" -d "../../doc/examples/ciExampleSimple"
+```
+
+This will give you the following output:
+```
+*******************************************
+* ASAM OpenSCENARIO 1.0 CI Checker (2020) *
+*******************************************
+Used Parameters:
+        testBoolean     true
+        testDateTime    2018-02-24T10:00:00
+        testDouble      2.0
+        testInteger     2
+        testString      injected
+        testUnsignedInt 2
+        testUnsignedShort       2
+Checking '..\..\doc\examples\ciExampleSimple\directoryToCheck\Catalogs\DriverCatalog.xosc'
+Validation succeeded with 0 errors and 0 warnings.
+
+Checking '..\..\doc\examples\ciExampleSimple\directoryToCheck\Catalogs\RouteCatalog.xosc'
+Validation succeeded with 0 errors and 0 warnings.
+
+Checking '..\..\doc\examples\ciExampleSimple\directoryToCheck\Catalogs\VehicleCatalog.xosc'
+Validation succeeded with 0 errors and 0 warnings.
+
+Checking '..\..\doc\examples\ciExampleSimple\directoryToCheck\simpleImport.xosc'
+Validation succeeded with 0 errors and 0 warnings.
+```
 ## The configuration file
