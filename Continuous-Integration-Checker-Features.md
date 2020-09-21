@@ -90,6 +90,15 @@ parameterMap:
   exampleDouble: 2.0
 ```
 
+**checkerRuleFactoryClassName**  
+The class name of the `IScenarioCheckerFactory` implementation to load at runtime. The created checker is applied to the loaded scenario.
 
-# Example
+Example:
+```yaml
+checkerRuleFactoryClassName: net.asam.openscenario.checker.ExampleScenarioCheckerFactory
+```
+
+
+
+# Simple Example
 
