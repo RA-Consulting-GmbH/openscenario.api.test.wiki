@@ -8,7 +8,7 @@ OpenSCENARIO API CI features support different and various aspected of validatio
 * ...
 
 # Running the checker
-`net.asam.openscenario.v1_0.main.OpenScenarioCiChecker`is an executable java **class** for continuous integration checks. It basically checks a set of directories and exits with a code that is unequal to zero, when the validation of any checked file fails.
+`net.asam.openscenario.v1_0.main.OpenScenarioCiChecker`is an executable java class for continuous integration checks. It basically checks a set of directories and exits with a code that is unequal to zero, when the validation of any checked file fails.
 
 First copy the jar file to your current directory and set CLASSPATH system variable to the OpenSCEANRIO API jar file.
 
@@ -37,13 +37,13 @@ Options:
 ```
 This gives you an idea about the expected program arguments
 
-** -conf <confFileName>**
+**-conf <confFileName>**
 The name of the configuration file, where you specify subdirectories, suffixes of the files to be checked, injected parameters and customer defined checker rules.
 
-** -d <baseDirectory> **
+**-d <baseDirectory>**
 The base directory to be checked.
 
-** -v **
+**-v**
 Printing out the version
 
 ## Exit codes
@@ -56,7 +56,7 @@ The following exit codes are issued:
 # Configuration parameters
 The confifuration of the validation is specified in a yaml formatted file. The following parameters are expected:
 
-** suffixList **
+**suffixList**
 A list of suffixes to filter the scenario files to be checked.
 
 Example:
