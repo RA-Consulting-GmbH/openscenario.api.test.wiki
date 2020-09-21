@@ -7,19 +7,19 @@ OpenSCENARIO API CI features support different and various aspected of validatio
 * docker containers
 * ...
 
-# Running the executable
-`net.asam.openscenario.v1_0.main.OpenScenarioCiChecker`is an executable java class for continuous integration checks. It basically checks a set of directories end exits with a code that is unequal to zero, when the check fails.
+# Running the checker
+`net.asam.openscenario.v1_0.main.OpenScenarioCiChecker`is an executable java class for continuous integration checks. It basically checks a set of directories and exits with a code that is unequal to zero, when the validation of any checked file fails.
 
 First copy the jar file to your current directory and set CLASSPATH system variable to the OpenSCEANRIO API jar file.
 
 E.g. for linux
 ```
-export CLASSPATH=/net.asam.openscenario.v1_0.reader-0.9.0-jar-with-dependencies.jar
+export CLASSPATH=/net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar
 ```
 
 or for Windows
 ```
-set CLASSPATH=net.asam.openscenario.v1_0.reader-0.9.0-jar-with-dependencies.jar
+set CLASSPATH=net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar
 ```
 
 Start with executing the checker without an command line argument.
