@@ -114,7 +114,7 @@ handleWarningsAsErrors: true
 
 # Simple Example
 A simple example is listed [here](https://github.com/RA-Consulting-GmbH/openscenario.api.test/tree/ci-changes-standalone-checker/doc/examples).
-It contains a simple configuration file and a directory to be checked. The directory has one scenario and a couple of catalogs in its subdirctory catalogs.
+It contains a simple configuration file and a directory to be checked. The directory has one scenario and a couple of catalogs in its sub-dircetories.
 
 This is the file structure of the example.
 
@@ -237,7 +237,7 @@ handleWarningsAsErrors: true
 ```
 ## Implementation
 
-The implementation is very easy. You have to implement the ´IScenarioCheckerFactory` interface and poplate the `create()` method:
+The implementation is very easy. You have to implement the `IScenarioCheckerFactory` interface and poplate the `create()` method:
 
 ```java
 package net.asam.openscenario.checker;
