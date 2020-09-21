@@ -58,6 +58,7 @@ The configuration is specified in a yaml formatted file. The following parameter
 
 **directoryList**   
 A list of directories that hold the sceanrio files to check. Each directory must be a sub-directory of the base directory specified in the command line parameter `-d <basedir>`.
+Default value when omitted: All files in the base directory are checked recursively.
 
 Example:
 ```yaml
@@ -67,6 +68,7 @@ directoryList:
 
 **suffixList**  
 A list of suffixes to filter the scenario files to be checked.
+Default value when omitted: all files are included
 
 Example:
 ```yaml
@@ -77,6 +79,7 @@ suffixList:
 
 **parameterMap**  
 A list of name value pairs that define the parameters that are injected in scenario files (not used for catalogs, see [Injecting parameters](https://github.com/RA-Consulting-GmbH/openscenario.api.test/wiki/Getting-started-java#injecting-parameters)).
+Default value when omitted: No parameter is injected.
 
 Example:
 ```yaml
@@ -92,13 +95,21 @@ parameterMap:
 
 **checkerRuleFactoryClassName**  
 The class name of the `IScenarioCheckerFactory` implementation to load at runtime. The created checker is applied to the loaded scenario.
+Default value when omitted: No customized checker is involved.
 
 Example:
 ```yaml
 checkerRuleFactoryClassName: net.asam.openscenario.checker.ExampleScenarioCheckerFactory
 ```
 
+**handleWarningsAsErrors**
+If this flag set to `true` warnings will result in exit code 1 which indicates an error. Otherwise, warnings will not automatically lead to validation errors.
+Default value when omitted: false
 
+Example:
+```yaml
+handleWarningsAsErrors: true
+```
 
 # Simple Example
 A simple example is listed [here](https://github.com/RA-Consulting-GmbH/openscenario.api.test/tree/ci-changes-standalone-checker/doc/examples).
@@ -221,6 +232,7 @@ parameterMap:
   exampleDouble: 2.0
 
 checkerRuleFactoryClassName: net.asam.openscenario.checker.ExampleScenarioCheckerFactory
+handleWarningsAsErrors: true
 ```
 ## Implementation
 
@@ -329,7 +341,7 @@ Checking '..\..\doc\examples\ciExampleCustomChecker\directoryToCheck\simpleImpor
 WARNING: Major revision and minor revision are expected to be 1 and 0 (19,2)
 Validation succeeded with 0 errors and 1 warnings.
 
-Exit code: 0
+Exit code: 1
 ```
 For all the files the checker detects a warning: 
 
@@ -345,5 +357,7 @@ due to the outdated version 0.9 that is still defined in the files:
 ```
 
 This is the result of the included customized checker.
+
+Please mention that the exit code is 1, as we defined `handleWarningsAsErrors: true` in the configuration file.
 
 
