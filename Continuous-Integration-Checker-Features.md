@@ -40,10 +40,10 @@ This gives you an idea about the expected program arguments
 **-conf <confFileName>**  
 The name of the configuration file, where you specify subdirectories, suffixes of the files to be checked, injected parameters and customer defined checker rules.
 
-**-d <baseDirectory>**
+**-d <baseDirectory>**  
 The base directory to be checked.  
 
-**-v**
+**-v**  
 Printing out the version.  
 
 ## Exit codes
