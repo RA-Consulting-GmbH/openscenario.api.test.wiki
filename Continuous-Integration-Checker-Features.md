@@ -130,9 +130,9 @@ d:\clonedProjectFolder\java>cd target
 d:\clonedProjectFolder\java\target>set CLASSPATH=net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar
 ```
  * Start the executable
-```d:\clonedProjectFolder\java\target>java net.asam.openscenario.v1_0.main.OpenScenarioCiChecker  -conf "../../doc/examples/ciExampleSimple/conf.yml" -d "../../doc/examples/ciExampleSimple"
 ```
-
+d:\clonedProjectFolder\java\target>java net.asam.openscenario.v1_0.main.OpenScenarioCiChecker  -conf "../../doc/examples/ciExampleSimple/conf.yml" -d "../../doc/examples/ciExampleSimple"
+```
 This will give you the following output:
 ```
 *******************************************
