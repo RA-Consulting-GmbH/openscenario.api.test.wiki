@@ -48,10 +48,10 @@ Printing out the version.
 
 ## Exit codes
 The following exit codes are issued:
-0 - Success, Every check was successful.
-1 - Error occured, either errors with any configuration or validation failed for any of the tested files.
-2 - Empty command line
-3 - Version printed (-v argument)
+0 - Success, Every check was successful.  
+1 - Error occured, either errors with any configuration or validation failed for any of the tested files.  
+2 - Empty command line.  
+3 - Version printed (-v argument).  
 
 # Configuration parameters
 The confifuration of the validation is specified in a yaml formatted file. The following parameters are expected:
