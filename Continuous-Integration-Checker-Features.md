@@ -102,7 +102,7 @@ checkerRuleFactoryClassName: net.asam.openscenario.checker.ExampleScenarioChecke
 
 # Simple Example
 A simple example is listed [here](https://github.com/RA-Consulting-GmbH/openscenario.api.test/tree/ci-changes-standalone-checker/doc/examples).
-The example contains a simple configuration file and a directory to be checked. The directory has one scenario and a couple of catalogs in its subdirctory catalogs.
+It contains a simple configuration file and a directory to be checked. The directory has one scenario and a couple of catalogs in its subdirctory catalogs.
 
 This is the file structure of the example.
 
@@ -176,4 +176,9 @@ Validation succeeded with 0 errors and 0 warnings.
 Checking '..\..\doc\examples\ciExampleSimple\directoryToCheck\simpleImport.xosc'
 Validation succeeded with 0 errors and 0 warnings.
 ```
-## The configuration file
+# Advanced example: Adding customized checker rules
+An advanced example is listed [here](https://github.com/RA-Consulting-GmbH/openscenario.api.test/tree/ci-changes-standalone-checker/doc/examples/ciExampleCustomChecker):
+
+
+
+
