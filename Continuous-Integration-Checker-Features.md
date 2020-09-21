@@ -117,6 +117,24 @@ This is the file structure of the example.
     |- simpleImport.xosc
   |- conf.yml
 ```
+This is the configuraton file:
+```yaml
+directoryList:
+  - directoryToCheck
+
+suffixList:
+  - xosc
+  - osc
+ 
+parameterMap:
+  exampleBoolean: true
+  exampleInteger: 2
+  exampleUnsignedInt: 2
+  exampleString: injected
+  exampleDateTime: 2018-02-24T10:00:00
+  exampleUnsignedShort: 2
+  exampleDouble: 2.0
+```
 ## Running the example
 (This is shown using the windows command line).
 
