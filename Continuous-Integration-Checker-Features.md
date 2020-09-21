@@ -37,14 +37,14 @@ Options:
 ```
 This gives you an idea about the expected program arguments
 
-**-conf <confFileName>**
+**-conf <confFileName>**  
 The name of the configuration file, where you specify subdirectories, suffixes of the files to be checked, injected parameters and customer defined checker rules.
 
 **-d <baseDirectory>**
-The base directory to be checked.
+The base directory to be checked.  
 
 **-v**
-Printing out the version
+Printing out the version.  
 
 ## Exit codes
 The following exit codes are issued:
@@ -56,7 +56,7 @@ The following exit codes are issued:
 # Configuration parameters
 The confifuration of the validation is specified in a yaml formatted file. The following parameters are expected:
 
-**suffixList**
+**suffixList**  
 A list of suffixes to filter the scenario files to be checked.
 
 Example:
