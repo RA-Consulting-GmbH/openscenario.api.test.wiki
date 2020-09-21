@@ -1,4 +1,4 @@
-Like in code projects, testing the validity, the quality and the integrity of scenario file regularly and automatically is a great idea. Continuous Integration (CI) features of the ASAM OpenSCEnARIO API support the customized and automated _testing _of OpenSCENARIO files
+Like in code projects, testing the validity, the quality and the integrity of scenario file regularly and automatically is a great idea. Continuous Integration (CI) features of the ASAM OpenSCEnARIO API support the customized and automated testing of OpenSCENARIO files
 
 OpenSCENARIO API CI features support different and various aspected of validation and automation. The core consists of a customized executable that is able to check directories for scenario files. This executable may be integrated in various CI environments like:
 
@@ -8,7 +8,7 @@ OpenSCENARIO API CI features support different and various aspected of validatio
 * ...
 
 # Running the checker
-`net.asam.openscenario.v1_0.main.OpenScenarioCiChecker`is an executable java **class **for continuous integration checks. It basically checks a set of directories and exits with a code that is unequal to zero, when the validation of any checked file fails.
+`net.asam.openscenario.v1_0.main.OpenScenarioCiChecker`is an executable java **class** for continuous integration checks. It basically checks a set of directories and exits with a code that is unequal to zero, when the validation of any checked file fails.
 
 First copy the jar file to your current directory and set CLASSPATH system variable to the OpenSCEANRIO API jar file.
 
