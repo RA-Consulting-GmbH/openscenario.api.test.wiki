@@ -54,10 +54,29 @@ The following exit codes are issued:
 3 - Version printed (-v argument).  
 
 # Configuration parameters
-The confifuration of the validation is specified in a yaml formatted file. The following parameters are expected:
+The configuration is specified in a yaml formatted file. The following parameters are expected:
+
+**directoryList**   
+A list of directories that hold the sceanrio files to check. Each directory must be a sub-directory of the base directory specified in the command line parameter `-d <basedir>`.
+
+Example:
+```yaml
+directoryList:
+  - directoryToCheck
+```
 
 **suffixList**  
 A list of suffixes to filter the scenario files to be checked.
+
+Example:
+```yaml
+suffixList:
+  - xosc
+  - osc
+```
+
+**parameterMap**  
+A list of name value pairs that define the parameters that are injected in scenario files (not used for catalogs, see [Injecting parameters](https://github.com/RA-Consulting-GmbH/openscenario.api.test/wiki/Getting-started-java#injecting-parameters)).
 
 Example:
 ```yaml
