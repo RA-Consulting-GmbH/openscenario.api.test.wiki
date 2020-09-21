@@ -179,6 +179,94 @@ Validation succeeded with 0 errors and 0 warnings.
 # Advanced example: Adding customized checker rules
 An advanced example is listed [here](https://github.com/RA-Consulting-GmbH/openscenario.api.test/tree/ci-changes-standalone-checker/doc/examples/ciExampleCustomChecker):
 
+This is the file structure of the example (Like the simple example added src/net/asam/opensceanrio/checker/ExampleScenarioCheckerFactory.java).
+
+```
+|-ciExampleSimple
+  |- directoryToCheck
+    |- Catalogs
+      |- DriverCatalog.xosc
+      |- RouteCatalog.xosc
+      |- VehicleCatalog.xosc
+    |- OpenSCENARIO.xsd
+    |- simpleImport.xosc
+  |- src
+    |- net
+      |- asam
+        |- openscenario
+          |- checker
+            |- ExampleScenarioCheckerFactory.java
+    |- OpenSCENARIO.xsd
+    |- simpleImport.xosc
+  |- conf.yml
+```
+This is the configuraton file. We added the `checkerRuleFactoryClassName` property:
+```yaml
+directoryList:
+  - directoryToCheck
+
+suffixList:
+  - xosc
+  - osc
+ 
+parameterMap:
+  exampleBoolean: true
+  exampleInteger: 2
+  exampleUnsignedInt: 2
+  exampleString: injected
+  exampleDateTime: 2018-02-24T10:00:00
+  exampleUnsignedShort: 2
+  exampleDouble: 2.0
+
+checkerRuleFactoryClassName: net.asam.openscenario.checker.ExampleScenarioCheckerFactory
+```
+## Implementation
+
+The implementation is very easy. You have to implement the ´IScenarioCheckerFactory` interface and poplate the `create()` method:
+
+```java
+package net.asam.openscenario.checker;
+
+import net.asam.openscenario.v1_0.checker.IScenarioChecker;
+import net.asam.openscenario.v1_0.checker.IScenarioCheckerFactory;
+
+public class ExampleScenarioCheckerFactory implements IScenarioCheckerFactory{
+
+  @Override
+  public IScenarioChecker create() {
+    return null;
+  }
+
+}
+```
+
+First, add an instance of `ScenarioCheckerImpl`
+
+```java
+public class ExampleScenarioCheckerFactory implements IScenarioCheckerFactory{
+
+  @Override
+  public IScenarioChecker create() {
+    ScenarioCheckerImpl scenarioCheckerImpl = new ScenarioCheckerImpl();
+    return scenarioCheckerImpl;
+  }
+
+}
+```
+Now, we add a customer defined checker. We are using the example `VersionChecker` that is part of the delivery and explained [here](https://github.com/RA-Consulting-GmbH/openscenario.api.test/wiki/Tutorial-on-Checker-Rules). It simply checks the minor revision and the major revision of the standard.
+
+```java
+public class ExampleScenarioCheckerFactory implements IScenarioCheckerFactory{
+
+  @Override
+  public IScenarioChecker create() {
+    ScenarioCheckerImpl scenarioCheckerImpl = new ScenarioCheckerImpl();
+    scenarioCheckerImpl.addFileHeaderCheckerRule(new VersionCheckerRule(1, 0));
+    return scenarioCheckerImpl;
+  }
+
+}
+```
 
 
 
