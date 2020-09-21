@@ -1,1 +1,1 @@
-# Adding a Githib action
+# Adding a github action
