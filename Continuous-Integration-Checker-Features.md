@@ -268,5 +268,71 @@ public class ExampleScenarioCheckerFactory implements IScenarioCheckerFactory{
 }
 ```
 
+## Running the example
+(This is shown using the windows command line).
+
+ * Follow the [Building the Sources](https://github.com/RA-Consulting-GmbH/openscenario.api.test/blob/master/README.md#java) instructions.
+ * Change to the `target` folder of the project:
+```
+d:\clonedProjectFolder\java>cd target
+```
+ * Make a directory for the compiled code
+```
+mkdir "..\..\doc\examples\ciExampleCustomChecker\classes"
+```
+ * Add the installed jar file to the classpath.
+```
+d:\clonedProjectFolder\java\target>set CLASSPATH=net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar
+```
+ * Compile the code
+```
+javac  ..\..\doc\examples\ciExampleCustomChecker\src\net\asam\openscenario\checker\ExampleScenarioCheckerFactory.java -d ..\..\doc\examples\ciExampleCustomChecker\classes
+```
+ * Add the compiled class to the classpath
+```
+set CLASSPATH=%CLASSPATH%;..\..\doc\examples\ciExampleCustomChecker\classes
+```
+ * Start the executable
+```
+d:\clonedProjectFolder\java\target>java net.asam.openscenario.v1_0.main.OpenScenarioCiChecker  -conf "../../doc/examples/ciExampleCustomChecker/conf.yml" -d "../../doc/examples/ciExampleCustomChecker"
+```
+Now see the checker included in your validation:
+
+
+```
+*******************************************
+* ASAM OpenSCENARIO 1.0 CI Checker (2020) *
+*******************************************
+Used Parameters:
+        exampleBoolean  true
+        exampleDateTime 2018-02-24T10:00:00
+        exampleDouble   2.0
+        exampleInteger  2
+        exampleString   injected
+        exampleUnsignedInt      2
+        exampleUnsignedShort    2
+Checking '..\..\doc\examples\ciExampleCustomChecker\directoryToCheck\Catalogs\DriverCatalog.xosc'
+WARNING: Major revision and minor revision are expected to be 1 and 0 (19,2)
+Validation succeeded with 0 errors and 1 warnings.
+
+Checking '..\..\doc\examples\ciExampleCustomChecker\directoryToCheck\Catalogs\RouteCatalog.xosc'
+WARNING: Major revision and minor revision are expected to be 1 and 0 (19,2)
+Validation succeeded with 0 errors and 1 warnings.
+
+Checking '..\..\doc\examples\ciExampleCustomChecker\directoryToCheck\Catalogs\VehicleCatalog.xosc'
+WARNING: Major revision and minor revision are expected to be 1 and 0 (19,2)
+Validation succeeded with 0 errors and 1 warnings.
+
+Checking '..\..\doc\examples\ciExampleCustomChecker\directoryToCheck\simpleImport.xosc'
+WARNING: Major revision and minor revision are expected to be 1 and 0 (19,2)
+Validation succeeded with 0 errors and 1 warnings.
+```
+For the catalog files the checker detects a warning: 
+
+```
+Major revision and minor revision are expected to be 1 and 0 (19,2)
+```
+
+This is the result of the included customized checker.
 
 
