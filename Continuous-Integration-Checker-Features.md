@@ -8,6 +8,54 @@ OpenSCENARIO API CI features support different and various aspected of validatio
 * ...
 
 # Running the executable
+`net.asam.openscenario.v1_0.main.OpenScenarioCiChecker`is an executable java class for continuous integration checks. It basically checks a set of directories end exits with a code that is unequal to zero, when the check fails.
+
+First copy the jar file to your current directory and set CLASSPATH system variable to the OpenSCEANRIO API jar file.
+
+E.g. for linux
+```
+export CLASSPATH=/net.asam.openscenario.v1_0.reader-0.9.0-jar-with-dependencies.jar
+```
+
+or for Windows
+```
+set CLASSPATH=net.asam.openscenario.v1_0.reader-0.9.0-jar-with-dependencies.jar
+```
+
+Start with executing the checker without an command line argument.
+
+java net.asam.openscenario.v1_0.main.OpenScenarioCiChecker
+```
+*******************************************
+* ASAM OpenSCENARIO 1.0 CI Checker (2020) *
+*******************************************
+Usage: [[-conf <confFileName> -d <baseDirectory>]| -v]
+Options:
+	-conf  <confFileName> configuration file
+	-d     <baseDirectory> base directory for checks
+	-v     print program version
+```
+This gives you an idea about the expected program arguments
+
+**-conf <confFileName>**
+The name of the configuration file, where you specify subdirectories, suffixes of the files to be checked, injected parameters and customer defined checker rules.
+
+**-d <baseDirectory> **
+The base directory to be checked.
+
+**-v **
+Printing out the version
+
+## Exit codes
+The following exit codes are issued:
+0 - Success, Every check was successful.
+1 - Error occured, either errors with any configuration or validation failed for any of the tested files.
+2 - Empty command line
+3 - Version printed (-v argument)
+
+
+
+
 # Configuration parameters
 # Example
 
