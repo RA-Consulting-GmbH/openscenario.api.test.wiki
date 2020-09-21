@@ -175,6 +175,8 @@ Validation succeeded with 0 errors and 0 warnings.
 
 Checking '..\..\doc\examples\ciExampleSimple\directoryToCheck\simpleImport.xosc'
 Validation succeeded with 0 errors and 0 warnings.
+
+Exit code: 0
 ```
 # Advanced example: Adding customized checker rules
 An advanced example is listed [here](https://github.com/RA-Consulting-GmbH/openscenario.api.test/tree/ci-changes-standalone-checker/doc/examples/ciExampleCustomChecker):
@@ -326,6 +328,8 @@ Validation succeeded with 0 errors and 1 warnings.
 Checking '..\..\doc\examples\ciExampleCustomChecker\directoryToCheck\simpleImport.xosc'
 WARNING: Major revision and minor revision are expected to be 1 and 0 (19,2)
 Validation succeeded with 0 errors and 1 warnings.
+
+Exit code: 0
 ```
 For all the files the checker detects a warning: 
 
