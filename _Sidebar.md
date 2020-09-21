@@ -4,4 +4,5 @@
     * [C++](https://github.com/ahege/openscenario.api.test/wiki/Getting-started-cpp)
 * [General Architectural Aspects](https://github.com/ahege/openscenario.api.test/wiki/General-Architectural-Aspects)
 * [Tutorial on Checker Rules](https://github.com/ahege/openscenario.api.test/wiki/Tutorial-on-Checker-Rules)
+* [Continoúous Integration Features](https://github.com/RA-Consulting-GmbH/openscenario.api.test/wiki/Continuous-Integration-Checker-Features)
 * [Known Issues](https://github.com/ahege/openscenario.api.test/wiki/Known-Issues)
