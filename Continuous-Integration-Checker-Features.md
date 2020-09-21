@@ -22,7 +22,7 @@ or for Windows
 set CLASSPATH=net.asam.openscenario.v1_0.reader-X.Y.Z-jar-with-dependencies.jar
 ```
 
-Start with executing the checker without an command line argument.
+Start executing the checker without an command line argument.
 
 java net.asam.openscenario.v1_0.main.OpenScenarioCiChecker
 ```
@@ -53,9 +53,19 @@ The following exit codes are issued:
 2 - Empty command line
 3 - Version printed (-v argument)
 
-
-
-
 # Configuration parameters
+The confifuration of the validation is specified in a yaml formatted file. The following parameters are expected:
+
+** suffixList **
+A list of suffixes to filter the scenario files to be checked.
+
+Example:
+```yaml
+suffixList:
+  - xosc
+  - osc
+```
+
+
 # Example
 
