@@ -80,9 +80,14 @@ A list of name value pairs that define the parameters that are injected in scena
 
 Example:
 ```yaml
-suffixList:
-  - xosc
-  - osc
+parameterMap:
+  exampleBoolean: true
+  exampleInteger: 2
+  exampleUnsignedInt: 2
+  exampleString: injected
+  exampleDateTime: 2018-02-24T10:00:00
+  exampleUnsignedShort: 2
+  exampleDouble: 2.0
 ```
 
 
