@@ -327,10 +327,17 @@ Checking '..\..\doc\examples\ciExampleCustomChecker\directoryToCheck\simpleImpor
 WARNING: Major revision and minor revision are expected to be 1 and 0 (19,2)
 Validation succeeded with 0 errors and 1 warnings.
 ```
-For the catalog files the checker detects a warning: 
+For all the files the checker detects a warning: 
 
 ```
 Major revision and minor revision are expected to be 1 and 0 (19,2)
+```
+
+due to the outdated version 0.9 that is still defined in the files:
+
+```xml
+<FileHeader revMajor="0" revMinor="9" date="2017-06-09T10:00:00" description="Cut-in" author="SimS"/>
+  
 ```
 
 This is the result of the included customized checker.
