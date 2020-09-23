@@ -6,5 +6,5 @@
 * [Tutorial on Checker Rules](https://github.com/ahege/openscenario.api.test/wiki/Tutorial-on-Checker-Rules)
 * [Continuous Integration](https://github.com/RA-Consulting-GmbH/openscenario.api.test/wiki/Continuous-Integration)
     * [CI Features](https://github.com/RA-Consulting-GmbH/openscenario.api.test/wiki/Continuous-Integration-Checker-Features)
-    * [CI Github action](https://github.com/RA-Consulting-GmbH/openscenario.api.test/wiki/Tutorial-on-Adding-a-Github-Action)
+    * [Tutorial on Adding a Github Action](https://github.com/RA-Consulting-GmbH/openscenario.api.test/wiki/Tutorial-on-Adding-a-Github-Action)
 * [Known Issues](https://github.com/ahege/openscenario.api.test/wiki/Known-Issues)
